@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://csiuyghryvdyf"
+
+[deps]
+
+files=["res://assets/logging/log.pos.translation", "res://assets/logging/log.pos.translation", "res://assets/logging/log.velocity.translation", "res://assets/logging/log.front.translation", "res://assets/logging/log.front.translation", "res://assets/logging/log.rear.translation", "res://assets/logging/log.rear.translation", "res://assets/logging/log.angle.translation", "res://assets/logging/log.angle.translation", "res://assets/logging/log.pid.translation", "res://assets/logging/log.engine.translation", "res://assets/logging/log.wp.translation", "res://assets/logging/log.wp.translation", "res://assets/logging/log.rabbit.translation", "res://assets/logging/log.rabbit.translation", "res://assets/logging/log.cross.translation", "res://assets/logging/log.target.translation", "res://assets/logging/log.velocity.translation", "res://assets/logging/log.speed.translation"]
+
+source_file="res://assets/logging/log.csv"
+dest_files=["res://assets/logging/log.pos.translation", "res://assets/logging/log.pos.translation", "res://assets/logging/log.velocity.translation", "res://assets/logging/log.front.translation", "res://assets/logging/log.front.translation", "res://assets/logging/log.rear.translation", "res://assets/logging/log.rear.translation", "res://assets/logging/log.angle.translation", "res://assets/logging/log.angle.translation", "res://assets/logging/log.pid.translation", "res://assets/logging/log.engine.translation", "res://assets/logging/log.wp.translation", "res://assets/logging/log.wp.translation", "res://assets/logging/log.rabbit.translation", "res://assets/logging/log.rabbit.translation", "res://assets/logging/log.cross.translation", "res://assets/logging/log.target.translation", "res://assets/logging/log.velocity.translation", "res://assets/logging/log.speed.translation"]
+
+[params]
+
+compress=true
+delimiter=0
