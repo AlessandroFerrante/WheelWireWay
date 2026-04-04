@@ -14,5 +14,5 @@ This project models and controls a 3D autonomous vehicle equipped with **Four-Wh
 
 - **[3D Vehicle Modeling (Blender)](./mustang/)** — 1969 Mustang 3D mesh adaptation (`Mustang.blend`) and glTF binary export (`Mustang2.glb`).
 - **[Godot 4 Simulation](./godot/)** — Trajectory tracking, curvature-based velocity planning, 3D vehicle dynamics, four-wheel steering (4WS) kinematics, and cascading PID control loops.
-- **Technical Report** — Mathematical modeling, trajectory tracking, curvature-based velocity planning, control architecture, and experimental results *(planned)*.
+- **[Technical Report](./report/report.pdf)** ([HTML Version](./report/report.html)) — Mathematical modeling, trajectory tracking, curvature-based velocity planning, 4WS steering strategies, PID tuning, and telemetry analysis.
 - **Web Interface & Browser Simulation** — Interactive landing page and WebAssembly build *(planned)*.

@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=2, user-scalable=yes" />
+  <title>Report Ackermann 4WS</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 46em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps; font-size:x-large; font-weight: 500;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    
+    .titlepage {
+      font-weight: 400;
+      text-align: center;
+      margin-top: 2em;
+      margin-bottom: 5em;
+    }
+
+    .titlepage img {
+      max-width: 200px; /* logo UniCT */
+      height: auto;
+      margin-bottom: 1.5em;
+    }
+
+    .titlepage .minipage {
+      display: inline-block;
+      vertical-align: top;
+      width: 48%; 
+      margin-top: 2em;
+    }
+
+    .titlepage .flushleft {
+      text-align: left;
+    }
+
+    .titlepage .flushright {
+      text-align: right;
+    }
+
+    .titlepage hr {
+      border: none;
+      border-top: 1px solid #333;
+      width: 100%;
+      margin: 1.5em 0;
+    }
+
+    .titlepage p {
+      margin: 0.5em 0;
+    }
+
+    .titlepage .scshape {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #abstract {
+      text-align: center;
+      font-variant: small-caps;
+      font-size: 1.5em;
+      margin-top: 2em;
+      margin-bottom: 1em;
+      border-bottom: none; 
+    }
+
+    #abstract + p, 
+    #abstract + p + p {
+      font-style: italic;
+      text-align: justify;
+      color: #444;
+      font-size: 0.95em;
+      line-height: 1.7;
+    }
+
+    /* --- Stile per le Figure e Immagini --- */
+    figure {
+      margin: 3em auto;
+      text-align: center;
+      display: block;
+    }
+
+    figure img {
+      border-radius: 8px; /* Un tocco moderno: angoli leggermente arrotondati */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Ombra leggera per far risaltare l'auto */
+      max-width: 90% !important; /* Forza l'immagine a non uscire dai bordi */
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #666;
+      font-style: italic;
+    }
+
+    /* Evidenzia le parole in grassetto nell'abstract */
+    #abstract + p strong {
+      color: #000;
+    }
+    @media (max-width: 768px) {
+      html{
+        overflow-x: hidden;
+      }
+      body {
+        overflow: hidden;
+        padding: 20px; /* Riduce i margini laterali su schermi piccoli */
+        max-width: 100%;
+      }
+
+
+      .titlepage .flushleft, 
+      .titlepage .flushright {
+        /*text-align: center; /* Allinea al centro sia Autore che Docente */
+        font-size: 80%;
+      }
+
+      .titlepage h1 {
+        font-size: 1.8em; /* Titolo leggermente più piccolo per non andare a capo male */
+      }
+
+      /* L'Abstract occupa più spazio su mobile per leggibilità */
+      #abstract + p,
+      #abstract + p + p{
+        margin-left: 5%;
+        margin-right: 5%;
+        text-align: left; /* Il "giustificato" su mobile spesso crea spazi brutti */
+      }
+
+      /* Le immagini devono occupare quasi tutto lo schermo */
+      figure img {
+        width: 100% !important;
+      }
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<div class="titlepage">
+<div class="center">
+<p><img src="./assets/images/logo_v2.png" alt="image" /><br />
+</p>
+<p><span class="smallcaps">Dipartimento di Matematica e
+Informatica</span></p>
+<p><span class="smallcaps">Corso di Laurea Triennale in
+Informatica</span></p>
+<hr />
+<p><br />
+</p>
+<p><span class="smallcaps">Robotic Systems Project</span></p>
+<p style="font-style: italic; font-size: large;">Autonomous Vehicle with PID Control</p>
+<p style="font-style: italic; font-size: large;">Ackermann Four-Wheel Steering System (4WS)</p>
+<div class="minipage">
+<div class="flushleft">
+<p><em>Autore</em><br />
+Alessandro Ferrante</p>
+</div>
+</div>
+<div class="minipage">
+<div class="flushright">
+<p><em>Docente</em><br />
+Prof. Corrado Santoro</p>
+</div>
+</div>
+<p><br />
+</p>
+<hr />
+<p><br />
+<span>Febbraio 2026</span><br />
+</p>
+</div>
+</div>
+<h2 class="unnumbered" id="abstract">Sommario</h2>
+<p>L’elaborato descrive la progettazione e l’implementazione di un
+sistema di guida autonoma simulato. Il sistema integra tre componenti
+principali: un controllore di sterzo che combina l’algoritmo <em>Pure
+Pursuit</em> con un termine feedforward basato sul modello cinematico
+<strong>Ackermann</strong> e un PID di feedback per la correzione degli
+errori residui, un sistema di <strong>sterzo a quattro ruote
+(4WS)</strong> con transizione continua tra controfase e fase in
+funzione della velocità, e un <strong>PID di velocità adattivo</strong>
+con look-ahead sulla curvatura.</p>
+<p>La gestione della velocità è evoluta da una selezione binaria del
+target a un <em>velocity planning continuo</em>, che mappa
+proporzionalmente la curvatura rilevata in una velocità target,
+migliorando la stabilità del veicolo a scapito di un incremento del
+tempo sul giro L’ottimizzazione del parametro
+<code>brake_threshold</code> ha evidenziato come una soglia di frenata
+nulla attivi i freni meccanici in modo eccessivo, mentre un valore di
+2.0 m/s recupera tempo sul giro. L’utilizzo del passo reale del veicolo
+più accurato nel feedforward Ackermann ha prodotto un ulteriore
+miglioramento del tempo sul giro. L’analisi evidenzia come dettagli
+parametrici se pur minimi contribuiscano in modo determinante alla
+creazione di un sistema stabile, riflettendo come ogni singola variabile
+influenzi la dinamica complessiva. Un sistema di logging CSV e uno
+script Python con Matplotlib effettuano l’analisi delle prestazioni.</p>
+<figure data-latex-placement="H">
+<img src="./assets/images/mustang.png" style="width:82.0%" />
+<figcaption>Il modello del veicolo simulato: Ford Mustang
+1969</figcaption>
+</figure>
+<h1 id="introduzione-e-contesto-generale">Introduzione e Contesto
+Generale</h1>
+<p>La guida autonoma rappresenta uno dei campi di ricerca più attivi
+nell’ingegneria robotica e dei sistemi di controllo. Un veicolo autonomo
+deve essere in grado di percepire l’ambiente circostante, pianificare un
+percorso e seguirlo con precisione, il tutto in tempo reale e con un
+margine di errore ridotto al minimo.</p>
+<p>Il presente progetto si colloca in questo contesto e ha come
+obiettivo la realizzazione di un sistema di guida autonoma simulato
+all’interno del motore di gioco <strong>Godot 4</strong>, utilizzando il
+linguaggio <strong>GDScript</strong>. La scelta di un ambiente di
+simulazione consente di testare e validare algoritmi di controllo in
+modo sicuro e ripetibile, prima di un eventuale trasferimento su
+hardware reale.</p>
+<p>Il sistema sviluppato è composto da tre macro-componenti
+principali:</p>
+<ol>
+<li><p><strong>Controllo Sterzo</strong>: un controllore di sterzo che
+combina l’algoritmo Pure Pursuit per la selezione del punto di
+riferimento, un termine feedforward basato sul modello cinematico
+Ackermann per il calcolo geometrico dell’angolo di sterzo, e un PID di
+feedback per la correzione degli errori residui.</p></li>
+<li><p><strong>Controllo Velocità Adattivo con 4WS</strong>: un sistema
+di gestione della velocità che anticipa le curve e coordina lo sterzo di
+tutte e quattro le ruote (Four Wheel Steering) per migliorare la
+manovrabilità a bassa velocità e la stabilità ad alta velocità.</p></li>
+<li><p><strong>Path Planning</strong>: costruzione e smoothing del
+percorso da seguire, a partire dal percorso definito nell’ambiente di
+simulazione.</p></li>
+</ol>
+<p>Il veicolo simulato è basato sul modello fisico
+<code>VehicleBody3D</code> di Godot, che implementa una fisica
+realistica del veicolo includendo sospensioni, attrito delle ruote e
+inerzia. Il percorso è definito tramite un nodo <code>Path3D</code> e
+viene elaborato all’avvio per generare una sequenza di waypoint
+equidistanti.</p>
+<h1 id="il-controllore-pid">Il Controllore PID</h1>
+<h2 id="teoria-del-controllo-pid">Teoria del Controllo PID</h2>
+<p>Il <strong>controllore PID</strong>
+(<em>Proportional-Integral-Derivative</em>) è uno degli strumenti più
+utilizzati nei sistemi a controllo automatico. La sua semplicità
+implementativa, unita alla robustezza e alla flessibilità, lo rende
+adatto a una vasta gamma di applicazioni, dal controllo industriale alla
+robotica.</p>
+<p>Il principio fondamentale è la retroazione negativa
+(<em>feedback</em>): il sistema misura continuamente la differenza tra
+il valore desiderato e il valore attuale (variabile controllata), detta
+<strong>errore</strong>, e agisce su di essa per minimizzarla.</p>
+<p>L’uscita del controllore PID è definita dalla seguente equazione:</p>
+<p><span class="math display">\[\begin{equation}
+  u(t) = K_P \cdot e(t) \;+\; K_I \int_0^t e(\tau)\,d\tau \;+\; K_D
+\cdot \frac{de(t)}{dt}
+  \label{eq:pid}
+\end{equation}\]</span></p>
+<p>dove:</p>
+<ul>
+<li><p><span class="math inline">\(e(t)\)</span> è l’errore istantaneo
+al tempo <span class="math inline">\(t\)</span>;</p></li>
+<li><p><span class="math inline">\(K_P\)</span> è il guadagno
+<strong>proporzionale</strong>;</p></li>
+<li><p><span class="math inline">\(K_I\)</span> è il guadagno
+<strong>integrale</strong>;</p></li>
+<li><p><span class="math inline">\(K_D\)</span> è il guadagno
+<strong>derivativo</strong>;</p></li>
+<li><p><span class="math inline">\(u(t)\)</span> è il segnale di
+controllo applicato al sistema.</p></li>
+</ul>
+<h3 id="componente-proporzionale">Componente Proporzionale</h3>
+<p>Il termine proporzionale produce un’azione di controllo direttamente
+proporzionale all’errore corrente:</p>
+<p><span class="math display">\[\begin{equation}
+  u_P(t) = K_P \cdot e(t)
+\end{equation}\]</span></p>
+<p>Un valore elevato di <span class="math inline">\(K_P\)</span> rende
+il sistema più reattivo, ma può causare oscillazioni intorno al setpoint
+(<em>overshoot</em>). Un valore troppo basso produce una risposta lenta
+e un errore a regime (<em>steady-state error</em>).</p>
+<h3 id="componente-integrale">Componente Integrale</h3>
+<p>Il termine integrale accumula l’errore nel tempo ed elimina l’errore
+a regime che il solo termine proporzionale non riesce a correggere:</p>
+<p><span class="math display">\[\begin{equation}
+  u_I(t) = K_I \int_0^t e(\tau)\,d\tau
+\end{equation}\]</span></p>
+<p>In implementazione discreta (come nel caso del presente progetto a
+ogni frame di simulazione), l’integrale viene approssimato come:</p>
+<p><span class="math display">\[\begin{equation}
+  I_k = I_{k-1} + e_k \cdot \Delta t
+\end{equation}\]</span></p>
+<p>È necessario implementare un meccanismo di <em>anti-windup</em> per
+evitare che l’integrale cresca illimitatamente quando l’attuatore è in
+saturazione.<br />
+L’<strong>integrazione condizionata</strong> (<em>conditional
+integration</em>): l’integrale si aggiorna solo quando il sistema non è
+in saturazione, bloccandosi esattamente nel momento in cui l’attuatore
+raggiunge il suo limite fisico:</p>
+<p><span class="math display">\[\begin{equation}
+  I_k =
+  \begin{cases}
+    I_{k-1} + e_k \cdot \Delta t &amp; \text{se } |u_{k-1}| &lt; u_{max}
+\\
+    I_{k-1}                      &amp; \text{altrimenti (saturazione)}
+  \end{cases}
+\end{equation}\]</span></p>
+<p>Con questo approccio l’integrale smette di crescere nell’esatto
+momento in cui non può più avere effetto sull’uscita, eliminando
+completamente l’overshoot causato dal windup al termine della
+saturazione.</p>
+<h3 id="componente-derivativo">Componente Derivativo</h3>
+<p>Il termine derivativo reagisce alla velocità di variazione
+dell’errore, anticipando le correzioni e smorzando le oscillazioni:</p>
+<p><span class="math display">\[\begin{equation}
+  u_D(t) = K_D \cdot \frac{de(t)}{dt}
+\end{equation}\]</span></p>
+<p>In forma discreta:</p>
+<p><span class="math display">\[\begin{equation}
+  u_D^{(k)} = K_D \cdot \frac{e_k - e_{k-1}}{\Delta t}
+\end{equation}\]</span></p>
+<h3 id="implementazione-discreta-nel-progetto">Implementazione Discreta
+nel Progetto</h3>
+<p>Nel contesto della simulazione, il PID viene eseguito a ogni frame
+fisico<br />
+(funzione <code>_physics_process(delta)</code>). L’equazione
+discretizzata utilizzata è:</p>
+<p><span class="math display">\[\begin{equation}
+  u_k = K_P \cdot e_k \;+\; K_I \cdot I_k \;+\; K_D \cdot \frac{e_k -
+e_{k-1}}{\Delta t}
+\end{equation}\]</span></p>
+<p>I valori dei guadagni sono stati calibrati empiricamente tramite test
+iterativi nella simulazione, ottenendo i valori riportati in Tabella <a
+href="#tab:pid_params" data-reference-type="ref"
+data-reference="tab:pid_params">2.1</a>.</p>
+<div id="tab:pid_params">
+<table>
+<caption>Parametri del controllore PID per la velocità </caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Parametro</strong></th>
+<th style="text-align: center;"><strong>Simbolo</strong></th>
+<th style="text-align: center;"><strong>Valore</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Guadagno proporzionale</td>
+<td style="text-align: center;"><span
+class="math inline">\(K_P\)</span></td>
+<td style="text-align: center;">200.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Guadagno integrale</td>
+<td style="text-align: center;"><span
+class="math inline">\(K_I\)</span></td>
+<td style="text-align: center;">20.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Guadagno derivativo</td>
+<td style="text-align: center;"><span
+class="math inline">\(K_D\)</span></td>
+<td style="text-align: center;">10.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="progettazione">Progettazione</h1>
+<h2 id="algoritmo-pure-pursuit-e-sterzo">Algoritmo Pure Pursuit e
+Sterzo</h2>
+<h3 id="il-rabbit-point">Il Rabbit Point</h3>
+<p>L’algoritmo <strong>Pure Pursuit</strong> seleziona un punto di
+riferimento mobile sul percorso, detto <em>rabbit point</em> (o
+<em>lookahead point</em>), posto a una distanza fissa <span
+class="math inline">\(L_{ahead}\)</span> davanti al veicolo. L’obiettivo
+del controllore è orientare il veicolo verso questo punto.</p>
+<p>Il rabbit point <span class="math inline">\(\mathbf{r}\)</span> viene
+identificato come il primo waypoint che si trova ad almeno <span
+class="math inline">\(L_{ahead}\)</span> metri dalla posizione attuale
+del veicolo.</p>
+<p>Il parametro <span class="math inline">\(L_{ahead} =
+7.0\;\text{m}\)</span> è stato calibrato sperimentalmente: valori troppo
+bassi causano oscillazioni sul rettilineo, valori troppo alti rendono il
+sistema insensibile alle curve strette.</p>
+<h3 id="calcolo-dellerrore-angolare">Calcolo dell’Errore Angolare</h3>
+<p>Per poter alimentare il PID dello sterzo, è necessario calcolare
+l’errore di orientamento (o angolare). L’errore angolare rappresenta la
+differenza tra la direzione attuale del veicolo e la direzione da
+raggiungere verso il rabbit point che segna il waypoint target.</p>
+<p>A tale scopo, si applica la cinematica del controllo polare di
+posizione. Siano (<span class="math inline">\(x_R, y_R\)</span>) le
+coordinate attuali dell’auto e <span
+class="math inline">\(\theta_R\)</span> il suo orientamento rispetto al
+sistema di riferimento globale. Sia inoltre (<span
+class="math inline">\(x_T, y_T\)</span>) la posizione del punto target
+(il rabbit generato dal Pure Pursuit). Per prima cosa, si calcola
+l’angolo assoluto <span class="math inline">\(\theta_T\)</span> del
+vettore che unisce il centro di massa dell’auto al target <span
+class="math inline">\(T\)</span>: <span
+class="math display">\[\begin{equation}
+\theta_T = \text{arctan2}(y_T - y_R, x_T - x_R)
+\end{equation}\]</span> Successivamente, l’errore di rotta <span
+class="math inline">\(\theta_{error}\)</span> viene calcolato come
+differenza circolare tra l’angolo verso il target e l’orientamento
+attuale dell’auto: <span class="math display">\[\begin{equation}
+\theta_{error} = \theta_T \ominus \theta_R
+\end{equation}\]</span> L’operatore <span
+class="math inline">\(\ominus\)</span> rappresenta la differenza
+circolare, necessaria per mantenere l’angolo normalizzato
+nell’intervallo [<span class="math inline">\(-\pi,+\pi\)</span>] ed
+evitare discontinuità nel controllo.</p>
+<p>Nell’implementazione pratica, poiché il veicolo si muove nel piano
+orizzontale tridimensionale, il calcolo trigonometrico con
+normalizzazione viene risolto in modo efficiente tramite la funzione
+<code>signed_angle_to</code>, che calcola direttamente l’angolo di
+errore <span class="math inline">\(\theta_{error}\)</span> restituendo
+l’angolo con segno tra il vettore direzionale del muso dell’auto e il
+vettore verso il target, mentre il segno dell’angolo indica direttamente
+il verso di rotazione.</p>
+<pre
+data-caption="Calcolo dell&#39;errore angolare con signed\_angle\_to"><code>var car_fwd = global_transform.basis.z
+car_fwd.y = 0.0
+var to_rabbit = rabbit_pos - global_transform.origin
+to_rabbit.y = 0.0
+var angle_error = car_fwd.signed_angle_to(to_rabbit.normalized(), 
+                                            Vector3.UP)</code></pre>
+<h3 id="applicazione-del-pid-allo-sterzo">Applicazione del PID allo
+Sterzo</h3>
+<p>Il calcolo dell’angolo di sterzo adotta un’architettura
+<strong>feedforward + feedback</strong>: un termine geometrico derivato
+dal modello cinematico Ackermann fornisce l’angolo nominale per la
+traiettoria corrente, mentre un controllore PID corregge gli errori
+residui non catturati dalla geometria.</p>
+<h4 class="unnumbered"
+id="termine-feedforward-modello-cinematico-ackermann">Termine
+Feedforward: Modello Cinematico Ackermann</h4>
+<p>Il modello cinematico Ackermann con raggio di curvatura centrale,
+lega l’angolo di sterzo anteriore alla geometria della curva tramite il
+passo del veicolo <span class="math inline">\(L\)</span>.</p>
+<p>Dato l’errore angolare <span
+class="math inline">\(\theta_{error}\)</span> verso il rabbit point, la
+distanza di lookahead <span
+class="math inline">\(L_{ahead}\)</span>,<br />
+e <span class="math inline">\(L=2.819\;\text{m}\)</span> che è il passo
+della Mustang, l’angolo di sterzo nominale si ottiene come: <span
+class="math display">\[\begin{equation}
+  \alpha_{ff}(k) =
+\arctan\!\left(\frac{2L\,\sin\bigl(\theta_{error}(k)\bigr)}{L_{ahead}}\right)
+  \label{eq:ackermann_ff}
+\end{equation}\]</span></p>
+<p>La formula <a href="#eq:ackermann_ff" data-reference-type="eqref"
+data-reference="eq:ackermann_ff">[eq:ackermann_ff]</a> non è la semplice
+equazione di Ackermann, ma nasce dalla fusione di due contributi
+distinti: la cinematica del veicolo (modello Ackermann) e la geometria
+dell’algoritmo Pure Pursuit.<br />
+Per far percorrere al veicolo un arco di raggio <span
+class="math inline">\(R\)</span>, l’angolo di sterzo deve soddisfare
+<span class="math inline">\(\tan(\alpha_f) = L/R\)</span>; sostituendo
+l’espressione del raggio in funzione di <span
+class="math inline">\(\theta_{error}\)</span> e <span
+class="math inline">\(L_{ahead}\)</span> si ottiene la formula  <a
+href="#eq:ackermann_ff" data-reference-type="eqref"
+data-reference="eq:ackermann_ff">[eq:ackermann_ff]</a>.</p>
+<p><strong>Passo 1 — Modello cinematico Ackermann.</strong> La
+cinematica di Ackermann lega il raggio di curvatura <span
+class="math inline">\(R\)</span>, il passo <span
+class="math inline">\(L\)</span> e l’angolo di sterzo <span
+class="math inline">\(\alpha_f\)</span>: <span
+class="math display">\[\begin{equation}
+  R = \frac{L}{\tan(\alpha_f)} \;\Longrightarrow\; \alpha_f =
+\arctan\!\left(\frac{L}{R}\right)
+\end{equation}\]</span> Questa equazione descrive cosa deve fare il
+veicolo: dato un raggio <span class="math inline">\(R\)</span> da
+percorrere, restituisce l’angolo di sterzo fisicamente necessario. Il
+problema è che durante la guida il raggio <span
+class="math inline">\(R\)</span> non è noto direttamente, infatti il
+controllore sa solo dove si trova il rabbit point.</p>
+<p><strong>Passo 2 — Geometria del Pure Pursuit.</strong> L’algoritmo
+Pure Pursuit calcola il raggio <span class="math inline">\(R\)</span>
+dell’arco che parte dall’asse posteriore del veicolo e passa esattamente
+per il rabbit point. Dalla geometria del cerchio, applicando la
+relazione trigonometrica tra la corda di lookahead <span
+class="math inline">\(L_{ahead}\)</span> e il raggio si ottiene: <span
+class="math display">\[\begin{equation}
+  R = \frac{L_{ahead}}{2\,\sin(\theta_{error})}
+\end{equation}\]</span> Il raggio dipende dall’errore angolare verso il
+rabbit point e dalla distanza di lookahead: questo è il contributo
+geometrico dell’algoritmo di inseguimento.</p>
+<p><strong>Passo 3 — Fusione delle due formule.</strong> Sostituendo il
+raggio <span class="math inline">\(R\)</span> ricavato geometricamente
+dal Pure Pursuit all’interno della formula cinematica di Ackermann si
+ottiene un’unica espressione che integra sia la geometria della
+traiettoria sia le caratteristiche fisiche del veicolo: <span
+class="math display">\[\begin{equation}
+  \tan(\alpha_{ff}) = \frac{L}{R} =
+\frac{L}{\dfrac{L_{ahead}}{2\,\sin(\theta_{error})}}
+  = \frac{2L\,\sin(\theta_{error})}{L_{ahead}}
+\end{equation}\]</span> da cui, applicando l’arcotangente, si ricava
+la <a href="#eq:ackermann_ff" data-reference-type="eqref"
+data-reference="eq:ackermann_ff">[eq:ackermann_ff]</a>. Quando il rabbit
+point è allineato con il muso del veicolo (<span
+class="math inline">\(\theta_{error} = 0\)</span>) il feedforward
+produce <span class="math inline">\(\alpha_{ff} = 0\)</span>;
+all’aumentare dell’errore angolare l’angolo cresce in modo non lineare,
+saturando naturalmente per errori elevati.</p>
+<h4 class="unnumbered" id="termine-feedback-controllore-pid">Termine
+Feedback: Controllore PID</h4>
+<p> Il PID corregge gli errori
+residui non catturati dal feedforward: derive sistematiche, attrito
+asimmetrico, imprecisioni del modello fisico.</p>
+<ul>
+<li><p>Il termine proporzionale (<span class="math inline">\(K_P \cdot
+e_k\)</span>) produce un’azione di controllo direttamente proporzionale
+all’errore istantaneo.</p></li>
+<li><p>Il termine integrale (<span class="math inline">\(K_I \cdot
+I_k\)</span>) per lo sterzo è nullo inffatti l’introduzione di un’azione
+integrale sull’angolo di sterzo avrebbe rischiato di causare instabilità
+e fenomeni di wind-up in uscita dalle curve, mantenendo le ruote
+sterzate anche quando l’errore polare era ormai azzerato.</p></li>
+<li><p>Il termine derivativo (<span class="math inline">\(K_D \cdot
+\dot{e}_k\)</span>) Allo stesso modo, si è esclusa l’azione derivativa
+poiché, non essendoci dinamiche da smorzare, avrebbe reso il comando di
+sterzata inutilmente ’scattoso’ in caso di rapide variazioni dell’errore
+angolare.</p></li>
+</ul>
+<h4 class="unnumbered" id="schema-complessivo">Schema Complessivo</h4>
+<p>L’angolo target è la somma del feedforward geometrico e dell’uscita
+PID, saturata e filtrata con un filtro passa-basso:</p>
+<p><span class="math display">\[\begin{align}
+  \alpha_{ff}(k) &amp;=
+\arctan\!\left(\frac{2L\,\sin(\theta_{error}(k))}{L_{ahead}}\right) \\
+  u_{PID}(k) &amp;= K_P \cdot \theta_{error}(k) + K_I \cdot I(k) + K_D
+\cdot \frac{\theta_{error}(k) - \theta_{error}(k-1)}{\Delta T} \\
+  \alpha_{target}(k) &amp;= \text{Sat}\!\left(\alpha_{ff}(k) +
+u_{PID}(k),\; -\alpha_{max},\; +\alpha_{max}\right) \\
+  \alpha_c(k) &amp;= \alpha_c(k-1) + \alpha_{speed} \cdot \Delta T \cdot
+\bigl(\alpha_{target}(k) - \alpha_c(k-1)\bigr)
+\end{align}\]</span></p>
+<p>Il termine <span class="math inline">\(\alpha_{speed} \cdot \Delta
+T\)</span> controlla la velocità di variazione dello sterzo: con <span
+class="math inline">\(\alpha_{speed} = 8.0\)</span> e <span
+class="math inline">\(\Delta T \approx 0.016\;\text{s}\)</span> (60 Hz),
+il fattore di interpolazione per frame risulta pari a circa <span
+class="math inline">\(0.13\)</span> (<span class="math inline">\(8.0
+\cdot 0.016 = 0.128 \approx 0.13\)</span>), garantendo una transizione
+reattiva ma sufficientemente fluida per la stabilità fisica del
+veicolo.<br />
+Se <span class="math inline">\(\alpha_{speed} \cdot \Delta T \approx
+0.13\)</span> allora <span class="math inline">\(\alpha_c(k) =
+\alpha_c(k-1) + 0.13 \cdot (\alpha_{target}(k)  -
+\alpha_c(k-1))\)</span><br />
+</p>
+<pre
+data-caption="Sterzo anteriore: feedforward Ackermann + PID feedback"><code>var angle_error = car_fwd.signed_angle_to(to_rabbit.normalized(),
+                                           Vector3.UP)
+# Feedforward: modello cinematico Ackermann
+var wheelbase = 2.819  # passo Ford Mustang 1969 (m)
+var alpha_ff  = atan(2.0 * wheelbase * sin(angle_error) / L_ahead)
+
+# Feedback: PID sull&#39;errore residuo
+angle_integral += angle_error * delta
+angle_integral  = clamp(angle_integral, -PI, PI)
+var angle_change = (angle_error - prev_angle_error) / delta
+prev_angle_error = angle_error
+var pid_out = P_factor * angle_error \
+            + I_factor * angle_integral \
+            + D_factor * angle_change
+
+# Sterzo totale: feedforward + feedback
+var target_steer = clamp(alpha_ff + pid_out, -max_steer, max_steer)
+current_steering = lerp(current_steering, target_steer,
+                        steer_speed * delta)</code></pre>
+<h2 id="sistema-di-sterzo-a-quattro-ruote-4ws">Sistema di Sterzo a
+Quattro Ruote (4WS)</h2>
+<p>I veicoli tradizionali sterzano soltanto con le ruote anteriori.
+Questa configurazione impone un raggio di curvatura minimo determinato
+dalla geometria del veicolo e limita la manovrabilità alle basse
+velocità. I sistemi <strong>4WS</strong> (<em>Four Wheel Steering</em>)
+aggiungono la capacità di sterzare anche le ruote posteriori, con
+benefici diversi in funzione della velocità:</p>
+<ul>
+<li><p><strong>Bassa velocità - Controfase</strong>: le ruote posteriori
+girano in direzione opposta alle anteriori. Il centro istantaneo di
+rotazione si avvicina al veicolo, riducendo il raggio di curvatura e
+aumentando la manovrabilità.</p></li>
+<li><p><strong>Alta velocità - In fase</strong>: le ruote posteriori
+girano nella stessa direzione delle anteriori. Il veicolo tende a
+traslare lateralmente invece di ruotare bruscamente, aumentando la
+stabilità direzionale e riducendo il sovrasterzo.</p></li>
+</ul>
+<h3 id="modello-matematico-del-4ws">Modello Matematico del 4WS</h3>
+<p>L’angolo di sterzo posteriore <span
+class="math inline">\(\alpha_r\)</span> è calcolato in funzione
+dell’angolo anteriore <span class="math inline">\(\alpha_f\)</span> e
+della velocità <span class="math inline">\(v\)</span>:</p>
+<p><span class="math display">\[\begin{equation}
+  \alpha_r = \alpha_f \cdot r_{max} \cdot \varphi(|v|)
+\end{equation}\]</span></p>
+<p>dove <span class="math inline">\(r_{max}\)</span> è il rapporto
+massimo tra sterzo posteriore e anteriore, e <span
+class="math inline">\(\varphi(|v|)\)</span> è il <strong>fattore di
+fase</strong>, definito come:</p>
+<p><span class="math display">\[\begin{equation}
+  \varphi(|v|) =
+  \begin{cases}
+    -1 &amp; \text{se } v \leq v_{low} \quad \text{(controfase massima)}
+\\
+    \displaystyle\frac{v - v_{low}}{v_{high} - v_{low}} \cdot 2 - 1
+       &amp; \text{se } v_{low} &lt; v &lt; v_{high} \quad
+\text{(transizione lineare)} \\
+    +1 &amp; \text{se } v \geq v_{high} \quad \text{(in fase massima)}
+  \end{cases}
+\end{equation}\]</span></p>
+<p>Il passaggio da <span class="math inline">\(\varphi = -1\)</span> a
+<span class="math inline">\(\varphi = +1\)</span> avviene linearmente
+tra le soglie <span class="math inline">\(v_{low}\)</span> e <span
+class="math inline">\(v_{high}\)</span>. Esiste un valore intermedio di
+velocità <span class="math inline">\(v_0 = (v_{low} +
+v_{high})/2\)</span> in cui <span class="math inline">\(\varphi =
+0\)</span>, ovvero le ruote posteriori non sterzano (comportamento
+identico a un veicolo 2WS standard).</p>
+<pre data-caption="Implementazione del calcolo sterzo posteriore"><code>func calculate_rear_steering(front_steer: float, speed: float) -&gt; float:
+    var abs_speed = abs(speed)
+    var phase_factor: float
+    if abs_speed &lt;= max_speed_counterphase_active:
+        phase_factor = -1.0
+    elif abs_speed &gt;= min_speed_phase_active:
+        phase_factor = 1.0
+    else:
+        var t = (abs_speed - max_speed_counterphase_active) \
+              / (min_speed_phase_active - max_speed_counterphase_active)
+        phase_factor = lerp(-1.0, 1.0, t)
+    return front_steer * rear_steer_ratio_max * phase_factor</code></pre>
+<div id="tab:4ws_params">
+<table>
+<caption>Parametri del sistema 4WS</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Parametro</strong></th>
+<th style="text-align: center;"><strong>Simbolo</strong></th>
+<th style="text-align: center;"><strong>Valore</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rapporto sterzo posteriore/anteriore</td>
+<td style="text-align: center;"><span
+class="math inline">\(r_{max}\)</span></td>
+<td style="text-align: center;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Soglia bassa velocità (controfase)</td>
+<td style="text-align: center;"><span
+class="math inline">\(v_{low}\)</span></td>
+<td style="text-align: center;">15.0 m/s (<span
+class="math inline">\(\approx\)</span> 54 km/h)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Soglia alta velocità (in fase)</td>
+<td style="text-align: center;"><span
+class="math inline">\(v_{high}\)</span></td>
+<td style="text-align: center;">19.0 m/s (<span
+class="math inline">\(\approx\)</span> 68 km/h)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Limite angolo post. bassa velocità</td>
+<td style="text-align: center;"><span
+class="math inline">\(\alpha_{r,low}\)</span></td>
+<td style="text-align: center;">0.07 rad (<span
+class="math inline">\(\approx 4^\circ\)</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Limite angolo post. alta velocità</td>
+<td style="text-align: center;"><span
+class="math inline">\(\alpha_{r,high}\)</span></td>
+<td style="text-align: center;">0.015 rad (<span
+class="math inline">\(\approx 0.8^\circ\)</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="limite-dinamico-dello-sterzo-posteriore">Limite Dinamico dello
+Sterzo Posteriore</h3>
+<p>Per ragioni di sicurezza e stabilità, l’angolo massimo delle ruote
+posteriori viene ridotto progressivamente all’aumentare della velocità
+tramite una ulteriore interpolazione lineare, attiva per velocità
+superiori ai 20 m/s:</p>
+<p><span class="math display">\[\begin{equation}
+  \alpha_{r,lim}(v) =
+  \begin{cases}
+    \alpha_{r,low} &amp; \text{se } v \leq 20\;\text{m/s} \\
+    \alpha_{r,low} + t \cdot (\alpha_{r,high} - \alpha_{r,low}) &amp;
+\text{altrimenti}
+  \end{cases}
+\end{equation}\]</span></p>
+<p>con <span class="math inline">\(t = \text{clamp}\!\left(\frac{v -
+20}{v_{max} - 20},\; 0,\; 1\right)\)</span>. L’angolo posteriore
+effettivo generato dal controllore viene quindi limitato fisicamente dal
+blocco di saturazione:</p>
+<p><span class="math display">\[\begin{equation}
+  \alpha_r = \text{clamp}\!\left(\alpha_f \cdot r_{max} \cdot
+\varphi(|v|),\;
+             -\alpha_{r,lim},\; +\alpha_{r,lim}\right)
+\end{equation}\]</span></p>
+<p>L’introduzione di questa limitazione dinamica è necessaria per
+compensare i vincoli cinematici del modello sterzante ad alte velocità.
+Nel modello Ackermann di base, le velocità non sono indipendenti, ma la
+velocità angolare del veicolo (o di imbardata) <span
+class="math inline">\(\omega\)</span> dipende direttamente dalla
+velocità lineare <span class="math inline">\(v\)</span> e dall’angolo di
+sterzata secondo la relazione <span
+class="math inline">\(\omega=v/R\)</span>.</p>
+<p>A velocità moderate (sotto i 20 m/s), il sistema utilizza il limite
+di saturazione standard <span class="math inline">\(\alpha_{r,low}
+(\approx 4°)\)</span>, che garantisce un’elevata manovrabilità sia
+durante la sterzata in controfase (riducendo il raggio di curvatura) sia
+all’inizio della transizione in fase.</p>
+<p>Al crescere della velocità lineare, mantenere un angolo di sterzata
+posteriore costante comporterebbe un incremento lineare della velocità
+di rotazione del veicolo, portandolo al sovrasterzo e alla perdita di
+aderenza. Per cui, avvicinandosi alla velocità massima (<span
+class="math inline">\(\approx 57\;\text{m/s}\)</span>), l’angolo
+consentito viene saturato a un valore molto più restrittivo <span
+class="math inline">\(\alpha_{r,high} (\approx 0.8°)\)</span>: le ruote
+posteriori in fase lavorano con angoli piccolissimi, sufficienti per un
+cambio di corsia fluido ma troppo piccoli per indurre rotazioni attorno
+all’asse verticale che causerebbero lo sbandamento.</p>
+<p>Infine, l’interpolazione lineare tra le due soglie garantisce che la
+restrizione dello sterzo avvenga in modo continuo, evitando le forti
+oscillazioni che una soglia netta provocherebbe a causa dell’inerzia del
+veicolo.<br />
+</p>
+<pre
+data-caption="Implementazione limite dinamico sterzo posteriore"><code>@export var V_MAX_REF: float = 56.94  # riferimento fisso, indipendente da target_speed
+...
+var dynamic_limit = limit_rear_steer_low_speed
+if forward_speed &gt; 20.0:
+    var t = clamp((forward_speed - 20.0) / (V_MAX_REF - 20.0), 0.0, 1.0)
+    dynamic_limit = lerp(limit_rear_steer_low_speed, limit_rear_steer_high_speed, t)
+
+var target_rear    = calculate_rear_steering(current_steering, forward_speed)
+target_rear        = clamp(target_rear, -dynamic_limit, dynamic_limit)
+current_rear_steer = lerp(current_rear_steer, target_rear, steer_speed * delta)
+
+if rear_left_wheel:  rear_left_wheel.steering  = current_rear_steer
+if rear_right_wheel: rear_right_wheel.steering = current_rear_steer</code></pre>
+<h2 id="controllo-adattivo-della-velocità">Controllo Adattivo della
+Velocità</h2>
+<p>Un aspetto critico della guida autonoma è la gestione della velocità
+in prossimità delle curve. Affrontare una curva stretta ad alta velocità
+causa la perdita di aderenza e l’uscita dal percorso. Il sistema
+implementa un meccanismo di <strong>look-ahead sulla curvatura</strong>:
+prima di ogni frame, vengono analizzati i prossimi waypoint per stimare
+la curvatura e decidere se accelerare o frenare.</p>
+<h3 id="calcolo-della-curvatura">Calcolo della Curvatura</h3>
+<p>Per garantire che il veicolo adatti la propria velocità alle
+caratteristiche del tracciato, è necessario stimare la geometria del
+percorso davanti all’auto. Poiché la traiettoria è definita in modo
+discreto da una sequenza di punti (waypoint), la curvatura in ogni punto
+viene approssimata calcolando l’angolo di deviazione tra i segmenti
+adiacenti.</p>
+<p>Dato un waypoint generico <span
+class="math inline">\(\mathbf{w}_i\)</span>, si considerano il vettore
+del segmento in ingresso <span class="math inline">\(\mathbf{w}_i -
+\mathbf{w}_{i-1}\)</span> e il vettore del segmento in uscita <span
+class="math inline">\(\mathbf{w}_{i+1} - \mathbf{w}_i\)</span>.
+Normalizzando questi vettori e calcolandone il prodotto scalare, si
+ottiene il coseno dell’angolo compreso. Applicando l’arcocoseno si
+estrae l’angolo di deviazione <span
+class="math inline">\(\kappa_i\)</span>:</p>
+<p><span class="math display">\[\begin{equation}
+  \kappa_i = \arccos\!\left(
+    \frac{(\mathbf{w}_i - \mathbf{w}_{i-1})}{|\mathbf{w}_i -
+\mathbf{w}_{i-1}|}
+    \cdot
+    \frac{(\mathbf{w}_{i+1} - \mathbf{w}_i)}{|\mathbf{w}_{i+1} -
+\mathbf{w}_i|}
+  \right)
+\end{equation}\]</span></p>
+<p>Se i tre waypoint sono perfettamente allineati, il prodotto scalare è
+pari a 1 e <span class="math inline">\(\kappa_i = 0\)</span> (tratto
+rettilineo, <span class="math inline">\(\arccos(1) = 0\)</span>). Al
+crescere della deviazione direzionale, <span
+class="math inline">\(\kappa_i\)</span> aumenta, indicando una curva più
+stretta.</p>
+<h4 class="unnumbered" id="analisi-predittiva-lookahead">Analisi
+Predittiva (Lookahead)</h4>
+<p>Per il controllo non è sufficiente conoscere la curvatura nel punto
+attuale: occorre anticipare le curve future per applicare una
+decelerazione calcolata dal PID di velocità prima dell’ingresso in
+curva. Sia <span class="math inline">\(j^*\)</span> l’indice del
+waypoint attualmente più vicino al veicolo e <span
+class="math inline">\(N_{prev}\)</span> la dimensione della finestra di
+predizione. La curvatura massima imminente viene calcolata come:</p>
+<p><span class="math display">\[\begin{equation}
+  \kappa_{max} = \max_{i = j^*+1}^{j^*+N_{prev}} \kappa_i
+\end{equation}\]</span></p>
+<p>Il valore <span class="math inline">\(\kappa_{max}\)</span> viene
+utilizzato per abbassare dinamicamente la velocità target del PID di
+velocità prima dell’ingresso in curva, prevenendo velocità di imbardata
+eccessive e la perdita di aderenza.</p>
+<pre><code>var max_curv_deg = 0.0
+for i in range(wp_idx + 1, min(waypoints.size() - 1, wp_idx + preview_wp + 1)):
+    var v1 = (waypoints[i] - waypoints[i-1]); v1.y = 0.0
+    var v2 = (waypoints[i+1] - waypoints[i]); v2.y = 0.0
+    if v1.length() &gt; 0.01 and v2.length() &gt; 0.01:
+        var dot = clamp(v1.normalized().dot(v2.normalized()), -1.0, 1.0)
+        var curv_deg = rad_to_deg(acos(dot))
+        if curv_deg &gt; max_curv_deg: max_curv_deg = curv_deg</code></pre>
+<h3 id="selezione-della-velocità-target">Selezione della Velocità
+Target</h3>
+<p>Nella versione iniziale del sistema, la velocità target veniva
+selezionata in modo <strong>binario</strong> in base a <span
+class="math inline">\(\kappa_{max}\)</span>:</p>
+<p><span class="math display">\[\begin{equation}
+  v_{target} =
+  \begin{cases}
+    v_{curve} &amp; \text{se } \kappa_{max} &gt; \kappa_{thresh} \\
+    v_{straight} &amp; \text{altrimenti}
+  \end{cases}
+\end{equation}\]</span></p>
+<p>Questo approccio, pur funzionale, produce un gradino netto nella
+velocità target ogni volta che il look-ahead rileva una curva. Il PID di
+velocità si trova così a dover inseguire un salto da <span
+class="math inline">\(v_{straight} = 56.94\;\text{m/s}\)</span> a <span
+class="math inline">\(v_{curve} = 13.0\;\text{m/s}\)</span> in un
+singolo frame, richiedendo una frenata brusca e un tratto di overshoot
+prima di stabilizzarsi alla velocità di curva.</p>
+<h5 id="soluzione-velocity-planning-continuo.">Soluzione: velocity
+planning continuo.</h5>
+<p>Per superare questo limite, la selezione binaria è stata sostituita
+con una <strong>mappatura continua</strong> della curvatura in velocità
+target:</p>
+<p><span class="math display">\[\begin{equation}
+  v_{target} = \min\!\left(v_{straight},\; v_{ref} - (v_{ref} -
+v_{curve}) \cdot
+  \text{clamp}\!\left(\frac{\kappa_{max}}{\kappa_{thresh}},\; 0,\;
+1\right)\right)
+\end{equation}\]</span></p>
+<p>dove <span class="math inline">\(v_{ref} = 57.0\;\text{m/s}\)</span>
+è un parametro fisso che rappresenta la velocità massima di riferimento
+per il calcolo della decelerazione, indipendente da <span
+class="math inline">\(v_{straight}\)</span>. Questo disaccoppiamento
+consente di modificare la velocità target del rettilineo senza alterare
+la legge di decelerazione: se ad esempio si imposta <span
+class="math inline">\(v_{straight} = 25\;\text{m/s}\)</span>, il sistema
+calcola la velocità fisica corretta per ogni curvatura riferita a <span
+class="math inline">\(v_{ref}\)</span> e prende il minimo tra tale
+valore e <span class="math inline">\(v_{straight}\)</span>, garantendo
+che la riduzione sia sempre coerente con la geometria del tracciato.</p>
+<p>Il comportamento risultante è:</p>
+<ul>
+<li><p><span class="math inline">\(\kappa_{max} = 0°\)</span>: <span
+class="math inline">\(v_{target} = v_{straight} =
+56.94\;\text{m/s}\)</span> (rettilineo);</p></li>
+<li><p><span class="math inline">\(\kappa_{max} = \kappa_{thresh} =
+5°\)</span>: <span class="math inline">\(v_{target} = v_{curve} =
+13.0\;\text{m/s}\)</span> (curva stretta);</p></li>
+<li><p><span class="math inline">\(0° &lt; \kappa_{max} &lt;
+5°\)</span>: <span class="math inline">\(v_{target}\)</span> assume un
+valore intermedio proporzionale (es. <span
+class="math inline">\(\kappa_{max} = 2.5° \Rightarrow v_{target} \approx
+35\;\text{m/s}\)</span>).</p></li>
+</ul>
+<h5 id="vantaggi-osservati.">Vantaggi osservati.</h5>
+<ol>
+<li><p><strong>Decelerazione anticipata e graduale</strong>: il PID
+riceve una sequenza di target speed decrescenti invece di un singolo
+gradino, consentendo al freno motore di agire con più anticipo. Il
+veicolo arriva all’ingresso di una curva stretta già parzialmente
+decelerato (es. <span class="math inline">\(\approx
+32\;\text{m/s}\)</span> invece di <span
+class="math inline">\(56.94\;\text{m/s}\)</span>), riducendo l’overshoot
+in velocità.</p></li>
+<li><p><strong>Maggiore stabilità nelle curve dolci</strong>: la
+riduzione della velocità in presenza di curvatura bassa diminuisce le
+forze centrifughe, riducendo lo slittamento laterale e il Cross-Track
+Error.</p></li>
+</ol>
+<p>I test sul tracciato hanno confermato un peggioramento del tempo sul
+giro da <span class="math inline">\(127.8\;\text{s}\)</span> (selezione
+binaria) a <span class="math inline">\(132.5\;\text{s}\)</span>
+(velocity planning continuo), dovuto alla riduzione della velocità anche
+nelle curve dolci dove non sarebbe strettamente necessario. Il sistema
+risulta tuttavia più stabile, con comportamento più realistico, minore
+slittamento laterale e Cross-Track Error ridotto: il velocity planning
+continuo ottimizza la stabilità consapevolmente a scapito del tempo sul
+giro.</p>
+<div id="tab:speed_params">
+<table>
+<caption>Parametri del controllo velocità adattivo</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Parametro</strong></th>
+<th style="text-align: center;"><strong>Simbolo</strong></th>
+<th style="text-align: center;"><strong>Valore</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Waypoint di look-ahead</td>
+<td style="text-align: center;"><span
+class="math inline">\(N_{prev}\)</span></td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Soglia curvatura</td>
+<td style="text-align: center;"><span
+class="math inline">\(\kappa_{thresh}\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(5\textdegree{}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Velocità target rettilineo</td>
+<td style="text-align: center;"><span
+class="math inline">\(v_{straight}\)</span></td>
+<td style="text-align: center;">56.94 m/s (205 km/h)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Velocità target in curva</td>
+<td style="text-align: center;"><span
+class="math inline">\(v_{curve}\)</span></td>
+<td style="text-align: center;">13.0 m/s (<span
+class="math inline">\(\approx\)</span> 47 km/h)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Riferimento fisico decelerazione</td>
+<td style="text-align: center;"><span
+class="math inline">\(v_{ref}\)</span></td>
+<td style="text-align: center;">56.94 m/s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre
+data-caption="Velocity planning continuo: mappatura curvatura-velocità"><code>@export var V_MAX_REF: float = 56.94  # riferimento fisso, indipendente da target_speed
+...
+var speed_range = V_MAX_REF - curve_speed_limit          # sempre 44 m/s
+var curv_norm   = clamp(max_curv_deg / curve_degree_threshold, 0.0, 1.0)
+var reduced     = V_MAX_REF - speed_range * curv_norm    # velocita fisica per questa curvatura
+var current_target_speed = min(target_speed, reduced)    # prende il minimo tra i due</code></pre>
+<h3 id="pid-di-velocità">PID di Velocità</h3>
+<p>Il controllo della velocità è affidato a un <strong>controllore
+PID</strong> dedicato. Il suo ruolo è garantire che la velocità del
+veicolo insegua con precisione il valore target calcolato dal modulo di
+look-ahead, sia durante l’accelerazione sul rettilineo sia durante la
+decelerazione in ingresso curva.</p>
+<p>Il PID di velocità produce una risposta <strong>proporzionale
+all’errore</strong>: se il veicolo è molto al di sotto della velocità
+target accelera con forza elevata, se è leggermente sopra riduce
+gradualmente la forza motore senza frenare bruscamente. Un ulteriore
+vantaggio è la capacità di applicare <strong>freno motore</strong>:
+quando l’errore è negativo (velocità attuale superiore al target) la
+forza motore può assumere valori negativi, agendo in direzione contraria
+al moto esattamente come il freno motore di un veicolo reale in rilascio
+del gas.</p>
+<p>L’errore di velocità è definito come:</p>
+<p><span class="math display">\[\begin{equation}
+  e_v = v_{target} - v_{actual}
+\end{equation}\]</span></p>
+<p>e l’uscita del PID di velocità determina direttamente la forza da
+applicare alle ruote:</p>
+<p><span class="math display">\[\begin{equation}
+  F_{PID} = K_{P,v} \cdot e_v \;-\; K_{D,v} \cdot \frac{\Delta
+v_{actual}}{\Delta t} \;+\; K_{I,v} \cdot I_v
+\end{equation}\]</span></p>
+<p>Il termine derivativo è calcolato sulla <strong>velocità
+misurata</strong> anziché sull’errore (<em>derivative on
+measurement</em>). Quando la velocità target cambia bruscamente,
+derivare l’errore produrrebbe un picco impulsivo (<em>derivative
+kick</em>) proporzionale al salto del setpoint:</p>
+<p><span class="math display">\[\begin{equation}
+  K_{D,v} \cdot \frac{\Delta e_v}{\Delta t} = K_{D,v} \cdot
+\frac{44\;\text{m/s}}{0.016\;\text{s}} \approx 137\,000\;\text{N}
+\end{equation}\]</span></p>
+<p>Derivando invece la velocità reale, che varia sempre gradualmente per
+inerzia fisica, il termine derivativo rimane contenuto e svolge solo la
+funzione di smorzamento:</p>
+<p><span class="math display">\[\begin{equation}
+  d_{out} = -K_{D,v} \cdot \frac{v_{actual,k} - v_{actual,k-1}}{\Delta
+t}
+\end{equation}\]</span></p>
+<p>L’anti-windup è implementato tramite <strong>integrazione
+condizionata</strong>:</p>
+<p><span class="math display">\[\begin{equation}
+  I_v =
+  \begin{cases}
+    I_{v,k-1} + e_v \cdot \Delta t &amp; \text{se } |F_{raw}| \leq
+F_{max} \quad \text{(non in saturazione)} \\
+    I_{v,k-1}                      &amp; \text{se } |F_{raw}| &gt;
+F_{max} \quad \text{(in saturazione)}
+  \end{cases}
+\end{equation}\]</span></p>
+<p>La forza applicata al veicolo viene calcolata come:</p>
+<p><span class="math display">\[\begin{equation}
+  F =
+  \begin{cases}
+    \text{clamp}(F_{PID},\; -F_{max},\; +F_{max}) &amp; \text{se } e_v
+\geq -\texttt{brake\_threshold} \\
+    \text{freno proporzionale} &amp; \text{se } e_v &lt;
+-\texttt{brake\_threshold}
+  \end{cases}
+\end{equation}\]</span></p>
+<p>dove <code>brake_threshold</code> è la soglia di frenata. Un valore
+positivo di <span class="math inline">\(F\)</span> corrisponde a forza
+motrice, un valore negativo corrisponde al freno motore.</p>
+<h5 id="ottimizzazione-della-tolleranza-di-frenata.">Ottimizzazione
+della Tolleranza di Frenata.</h5>
+<p> <br />
+Il parametro <code>brake_threshold</code> definisce una zona morta
+attorno alla velocità target: finché <span class="math inline">\(e_v
+\geq -\texttt{brake\_threshold}\)</span>, il sistema utilizza solo il
+freno motore; i freni meccanici intervengono solo quando l’eccesso di
+velocità supera tale soglia.</p>
+<p>Con <code>brake_threshold</code> <span class="math inline">\(=
+0\)</span> e un guadagno proporzionale elevato (<span
+class="math inline">\(K_{P,v} = 200\)</span>), non appena la velocità
+supera anche di poco il target la condizione <span
+class="math inline">\(e_v &lt; 0\)</span> si verifica immediatamente,
+escludendo il freno motore e attivando i freni meccanici fisici. A 50
+m/s con target a 13 m/s l’errore precipita a <span
+class="math inline">\(-37\;\text{m/s}\)</span>, causando frenate
+meccaniche continue che dissipano inutilmente energia cinetica e
+degradano le prestazioni.</p>
+<p>Il tuning sperimentale ha prodotto i seguenti riscontri
+cronometrici:</p>
+<ul>
+<li><p><code>brake_threshold</code> <span class="math inline">\(=
+0.0\)</span> m/s <span class="math inline">\(\rightarrow\)</span> 132.5
+s</p></li>
+<li><p><code>brake_threshold</code> <span class="math inline">\(=
+0.5\)</span> m/s <span class="math inline">\(\rightarrow\)</span> 131.6
+s</p></li>
+<li><p><code>brake_threshold</code> <span class="math inline">\(=
+1.0\)</span> m/s <span class="math inline">\(\rightarrow\)</span> 130.7
+s</p></li>
+<li><p><code>brake_threshold</code> <span class="math inline">\(=
+2.0\)</span> m/s <span class="math inline">\(\rightarrow\)</span> 130.3
+s</p></li>
+</ul>
+<p>L’introduzione di una tolleranza di <span
+class="math inline">\(2.0\;\text{m/s}\)</span> permette al veicolo di
+gestire l’ingresso in curva in modo più fluido, sfruttando l’inerzia e
+il freno motore. Quando il target scende bruscamente, i freni meccanici
+intervengono con la massima forza solo per abbattere l’eccesso di
+velocità oltre la soglia; non appena la velocità rientra nella
+tolleranza, i freni a disco si disattivano e il veicolo continua
+decelerando per il solo effetto del freno motore. Questo approccio
+mantiene velocità medie leggermente superiori in fase di ingresso (<span
+class="math inline">\(\approx 14.5\;\text{m/s}\)</span>), incrementando
+la prestazione cronometrica senza perdere stabilità.</p>
+<div id="tab:pid_speed">
+<table>
+<caption>Parametri del controllore PID di velocità</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Parametro</strong></th>
+<th style="text-align: center;"><strong>Simbolo</strong></th>
+<th style="text-align: center;"><strong>Valore</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Guadagno proporzionale</td>
+<td style="text-align: center;"><span
+class="math inline">\(K_{P,v}\)</span></td>
+<td style="text-align: center;">200.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Guadagno integrale</td>
+<td style="text-align: center;"><span
+class="math inline">\(K_{I,v}\)</span></td>
+<td style="text-align: center;">20.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Guadagno derivativo</td>
+<td style="text-align: center;"><span
+class="math inline">\(K_{D,v}\)</span></td>
+<td style="text-align: center;">50.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Soglia frenata</td>
+<td style="text-align: center;"><code>brake_threshold</code></td>
+<td style="text-align: center;">2.0 m/s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre
+data-caption="PID di velocità con derivative on measurement e anti-windup"><code># Engine - PID velocita con velocity planning continuo
+var speed_range = V_MAX_REF - curve_speed_limit
+var curv_norm   = clamp(max_curv_deg / curve_degree_threshold, 0.0, 1.0)
+var reduced     = V_MAX_REF - speed_range * curv_norm
+var current_target_speed = min(target_speed, reduced)
+
+var error_v = current_target_speed - forward_speed
+var p_out   = Kp_v * error_v
+
+# Derivata sulla misura (derivative on measurement)
+var d_out = -Kd_v * (forward_speed - prev_forward_speed) / delta
+prev_forward_speed = forward_speed
+
+# Anti-windup: integrazione condizionata
+if not in_saturation:
+    speed_integral += error_v * delta
+
+var raw_force = p_out + Ki_v * speed_integral + d_out
+current_engine = clamp(raw_force, -max_engine_force, max_engine_force)
+in_saturation  = raw_force &gt; max_engine_force or raw_force &lt; -max_engine_force
+
+if error_v &gt;= -brake_threshold:
+    _applica_motore(current_engine)
+else:
+    var brake_force = clamp(abs(error_v) * Kp_v * 0.1, 10.0, brake_power)
+    _applica_freno(brake_force)</code></pre>
+<h3 id="sinergia-con-il-sistema-4ws">Sinergia con il Sistema 4WS</h3>
+<p>La scelta delle soglie di velocità del controllo adattivo è stata
+coordinata con i parametri del sistema 4WS:</p>
+<ul>
+<li><p><span class="math inline">\(v_{curve} = 13\;\text{m/s} &lt;
+v_{low} = 15\;\text{m/s}\)</span>: in curva il veicolo è
+sufficientemente lento da attivare la controfase massima del posteriore,
+minimizzando il raggio di curvatura.</p></li>
+<li><p><span class="math inline">\(v_{straight} = 56.94\;\text{m/s} &gt;
+v_{high} = 19\;\text{m/s}\)</span>: sul rettilineo il veicolo è
+sufficientemente veloce da attivare la fase del posteriore,
+massimizzando la stabilità direzionale.</p></li>
+</ul>
+<p>Con il velocity planning continuo, la velocità target attraversa
+l’intera gamma <span class="math inline">\([13,
+56.94]\;\text{m/s}\)</span> durante le transizioni curva–rettilineo,
+percorrendo quindi anche la zona di transizione 4WS (<span
+class="math inline">\([15, 19]\;\text{m/s}\)</span>). Questo non ha
+causato instabilità nelle prove sperimentali, poiché il veicolo
+attraversa questa zona rapidamente e il limite dinamico dello sterzo
+posteriore mantiene gli angoli contenuti.</p>
+<h2 id="engine-force-modulation">Engine Force Modulation</h2>
+<p>L’<em>Engine Force Modulation</em> descrive la strategia con cui il
+sistema gestisce la forza motore lungo il percorso, modulandola tra il
+valore massimo sul rettilineo e la forza necessaria per rispettare la
+velocità di sicurezza in curva. L’obiettivo è duplice: massimizzare la
+velocità nei tratti rettilinei e garantire una decelerazione precisa e
+anticipata prima di ogni curva.</p>
+<h3 id="forza-massima-sul-rettilineo">Forza Massima sul Rettilineo</h3>
+<p>In assenza di curvatura imminente, <span
+class="math inline">\(v_{target} = v_{straight}\)</span> e il PID eroga
+la forza massima disponibile:</p>
+<p><span class="math display">\[\begin{equation}
+  F = \text{clamp}(F_{PID},\; -F_{max},\; +F_{max}) = F_{max} \quad
+\text{(rettilineo)}
+\end{equation}\]</span></p>
+<p>Il motore opera alla piena potenza, distribuita equamente alle
+quattro ruote:</p>
+<p><span class="math display">\[\begin{equation}
+  F_{ruota} = \frac{F_{max}}{4} = \frac{5800}{4} = 1450\;\text{N}
+\end{equation}\]</span></p>
+<h3 id="decelerazione-in-ingresso-curva">Decelerazione in Ingresso
+Curva</h3>
+<p>Con il velocity planning continuo, la velocità target scende
+progressivamente man mano che la curvatura aumenta nella finestra di
+look-ahead. Quando la curvatura raggiunge <span
+class="math inline">\(\kappa_{thresh}\)</span>, <span
+class="math inline">\(v_{target} = v_{curve} = 13.0\;\text{m/s}\)</span>
+e l’errore diventa fortemente negativo, attivando il <strong>freno
+motore</strong>:</p>
+<p><span class="math display">\[\begin{equation}
+  e_v = v_{curve} - v_{actual} &lt; 0 \;\Rightarrow\; F_{PID} &lt; 0
+\end{equation}\]</span></p>
+<p>Se la velocità supera il target di più di
+<code>brake_threshold</code>, intervengono anche i freni meccanici in
+modo proporzionale:</p>
+<p><span class="math display">\[\begin{equation}
+  F_{freno} = \text{clamp}(|e_v| \cdot K_{P,v} \cdot 0.1,\; 10,\;
+F_{brake})
+\end{equation}\]</span></p>
+<h3 id="accelerazione-in-uscita-curva">Accelerazione in Uscita
+Curva</h3>
+<p>Non appena la curvatura nella finestra di look-ahead diminuisce,
+<span class="math inline">\(v_{target}\)</span> risale proporzionalmente
+verso <span class="math inline">\(v_{straight}\)</span> e il motore
+riprende ad accelerare:</p>
+<p><span class="math display">\[\begin{equation}
+  F(t) = \text{clamp}\!\left(K_{P,v} \cdot e_v(t) + K_{I,v} \cdot I_v(t)
+- K_{D,v} \cdot \frac{\Delta v_{actual}(t)}{\Delta t},\; -F_{max},\;
++F_{max}\right)
+\end{equation}\]</span></p>
+<h3 id="ottimizzazione-del-tempo-sul-giro">Ottimizzazione del Tempo sul
+Giro</h3>
+<p>La calibrazione è stata condotta tramite test iterativi in due fasi
+distinte, riportati in Tabella <a href="#tab:laptime"
+data-reference-type="ref" data-reference="tab:laptime">3.4</a>.</p>
+<div id="tab:laptime">
+<table>
+<caption>Risultati dei test di ottimizzazione del tempo sul
+giro</caption>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Test</strong></th>
+<th style="text-align: left;"><strong>Modifica</strong></th>
+<th style="text-align: center;"><strong>Tempo</strong></th>
+<th style="text-align: center;"><strong><span
+class="math inline">\(\Delta t\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Fase A — Selezione binaria
+della velocità target</em></td>
+</tr>
+<tr>
+<td style="text-align: center;">A0</td>
+<td style="text-align: left;">Baseline: <code>brake_thr.</code><span
+class="math inline">\(= 0.5\)</span>, <span class="math inline">\(F \geq
+0\)</span></td>
+<td style="text-align: center;">124.0 s</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">A1</td>
+<td style="text-align: left;">Freno motore: <span
+class="math inline">\(F \in [-F_{max},\, +F_{max}]\)</span></td>
+<td style="text-align: center;">123.3 s</td>
+<td style="text-align: center;"><span
+class="math inline">\(-0.7\)</span> s</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Fase B — Velocity planning
+continuo (riferimento: 127.8 s)</em></td>
+</tr>
+<tr>
+<td style="text-align: center;">B1</td>
+<td style="text-align: left;">Velocity planning,
+<code>brake_thr.</code><span class="math inline">\(= 0.0\)</span>
+m/s</td>
+<td style="text-align: center;">132.5 s</td>
+<td style="text-align: center;"><span
+class="math inline">\(+4.7\)</span> s</td>
+</tr>
+<tr>
+<td style="text-align: center;">B2</td>
+<td style="text-align: left;"><code>brake_threshold</code> <span
+class="math inline">\(= 0.5\)</span> m/s</td>
+<td style="text-align: center;">131.6 s</td>
+<td style="text-align: center;"><span
+class="math inline">\(-0.9\)</span> s</td>
+</tr>
+<tr>
+<td style="text-align: center;">B3</td>
+<td style="text-align: left;"><code>brake_threshold</code> <span
+class="math inline">\(= 1.0\)</span> m/s</td>
+<td style="text-align: center;">130.7 s</td>
+<td style="text-align: center;"><span
+class="math inline">\(-1.8\)</span> s</td>
+</tr>
+<tr>
+<td style="text-align: center;">B4</td>
+<td style="text-align: left;"><code>brake_threshold</code> <span
+class="math inline">\(= 2.0\)</span> m/s</td>
+<td style="text-align: center;">130.4 s</td>
+<td style="text-align: center;"><span
+class="math inline">\(-2.1\)</span> s</td>
+</tr>
+<tr>
+<td style="text-align: center;">B5</td>
+<td style="text-align: left;">Passo veicolo: <span
+class="math inline">\(L = 2.819\)</span> m (valore reale)</td>
+<td style="text-align: center;">129.8 s</td>
+<td style="text-align: center;"><span
+class="math inline">\(-0.6\)</span> s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br />
+I <span class="math inline">\(\Delta t\)</span> della Fase A sono
+relativi ad A0; i <span class="math inline">\(\Delta t\)</span> della
+Fase B sono relativi al riferimento binario (127.8 s per B1) e al test
+precedente per B2–B5.</p>
+<h5 id="test-a1-abilitazione-del-freno-motore.">Test A1 — Abilitazione
+del freno motore.</h5>
+<p>Estendendo il range della forza a valori negativi, il PID può
+decelerare attraverso il motore prima ancora che i freni meccanici
+intervengano. La riduzione di 0.7 s conferma che la <strong>precisione
+della decelerazione in ingresso curva</strong> incide sul tempo più
+della velocità assoluta sul rettilineo.</p>
+<h5 id="test-b1-velocity-planning-continuo.">Test B1 — Velocity planning
+continuo.</h5>
+<p>La sostituzione della selezione binaria con la mappatura continua
+curvatura–velocità ha prodotto un incremento di 4.7 s (da 127.8 a 132.5
+s, <span class="math inline">\(+3.7\%\)</span>). Il costo è attribuibile
+alla riduzione della velocità anche nelle curve dolci. Il sistema
+risulta tuttavia più stabile: forze centrifughe ridotte, minore
+slittamento laterale, Cross-Track Error migliorato. La modifica è
+mantenuta per criteri di <strong>stabilità e realismo</strong> del
+profilo di velocità.</p>
+<h5 id="test-b4-ottimizzazione-brake_threshold.">Test B4 —
+Ottimizzazione brake_threshold.</h5>
+<p>Con <code>brake_threshold</code> <span class="math inline">\(=
+0.0\)</span>, l’errore <span class="math inline">\(e_v\)</span> negativo
+attiva immediatamente i freni meccanici invece del freno motore,
+causando micro-frenate continue che dissipano energia e peggiorano il
+tempo. Aumentare la soglia a <span
+class="math inline">\(2.0\;\text{m/s}\)</span> recupera 2.1 s: i freni
+meccanici intervengono solo per abbattere gli eccessi maggiori,
+lasciando al freno motore il controllo delle decelerazioni graduali.</p>
+<h5 id="test-b5-calibrazione-del-passo-veicolo.">Test B5 — Calibrazione
+del passo veicolo.</h5>
+<p>Il termine feedforward Ackermann dipende direttamente dal valore del
+passo <span class="math inline">\(L\)</span>: un valore approssimato
+<span class="math inline">\(L = 3.0\;\text{m}\)</span> introduce un
+errore sistematico nel calcolo di <span
+class="math inline">\(\alpha_{ff}\)</span>, sovrastimando leggermente
+l’angolo necessario in curva. Sostituendo il valore nominale con il
+passo reale della Ford Mustang 1969 (<span class="math inline">\(L =
+2.819\;\text{m}\)</span>), il feedforward geometrico risulta più
+preciso, riducendo il carico correttivo sul PID e abbassando il tempo di
+<span class="math inline">\(0.6\;\text{s}\)</span> (da <span
+class="math inline">\(130.4\;\text{s}\)</span> a <span
+class="math inline">\(129.8\;\text{s}\)</span>). Il risultato conferma
+che la precisione del modello geometrico ha un impatto misurabile sulle
+prestazioni cronometriche.</p>
+<h5 id="considerazione-generale.">Considerazione generale.</h5>
+<p>I test evidenziano tre trade-off fondamentali: la <strong>qualità del
+profilo di velocità target</strong> (binario vs. continuo) influenza la
+stabilità più del tempo; la <strong>corretta calibrazione della soglia
+di frenata</strong> è determinante, una soglia nulla penalizza le
+prestazioni attivando i freni meccanici in modo eccessivo, mentre una
+soglia ottimizzata sfrutta al meglio la sinergia tra freno motore e
+freni meccanici; infine la <strong>precisione del modello
+geometrico</strong>, usare il passo reale del veicolo nel feedforward
+Ackermann anziché un valore approssimato produce un guadagno misurabile,
+confermando che la fedeltà del modello fisico si traduce direttamente in
+prestazioni migliori.</p>
+<h2 id="path-planning-e-costruzione-del-percorso">Path Planning e
+Costruzione del Percorso</h2>
+<h3 id="estrazione-dei-punti-dalla-curva">Estrazione dei Punti dalla
+Curva</h3>
+<p>Il percorso di riferimento è definito in Godot tramite un nodo
+<code>Path3D</code>. All’avvio della simulazione, la funzione
+<code>_build_path()</code> estrae i punti <em>baked</em> della curva e
+li campiona con una spaziatura regolare di 1 metro, ottenendo una
+sequenza di waypoint <span class="math inline">\(\mathbf{w}_0,
+\mathbf{w}_1, \ldots, \mathbf{w}_N\)</span>:</p>
+<pre data-caption="Costruzione del path con spaziatura uniforme"><code>func _build_path():
+    var points = path_node.curve.get_baked_points()
+    var out: Array = []
+    var accumulated = 0.0
+    out.append(points[0])
+    for i in range(1, points.size()):
+        accumulated += points[i].distance_to(points[i-1])
+        if accumulated &gt;= 1.0:
+            out.append(points[i])
+            accumulated = 0.0
+    waypoints = out</code></pre>
+<p>La spaziatura uniforme di 1 metro garantisce che il calcolo della
+curvatura e la selezione del <em>rabbit point</em> producano risultati
+consistenti indipendentemente dalla densità originale dei punti della
+curva.</p>
+<h3 id="nearest-point-tracking">Nearest Point Tracking</h3>
+<p>A ogni frame, il sistema identifica il waypoint più vicino alla
+posizione attuale del veicolo. Per efficienza, la ricerca è limitata a
+una finestra di <span class="math inline">\(\pm 5\)</span> waypoint
+attorno all’indice corrente più i successivi 40:</p>
+<p><span class="math display">\[\begin{equation}
+  j^* = \arg\min_{j \in [wp\_idx - 5,\; wp\_idx + 40]}
+\|\mathbf{p}_{car} - \mathbf{w}_j\|^2
+\end{equation}\]</span></p>
+<p>Questa strategia evita la ricerca globale su tutto il percorso
+mantenendo robustezza in caso di piccole deviazioni.</p>
+<h1 id="risultati-e-analisi">Risultati e Analisi</h1>
+<h2 id="acquisizione-dati-e-analisi-dei-risultati">Acquisizione Dati e
+Analisi dei Risultati</h2>
+<h3 id="sistema-di-logging-csv">Sistema di Logging CSV</h3>
+<p>Per l’analisi quantitativa delle prestazioni, è stato implementato un
+sistema di acquisizione dati che salva i principali parametri di
+simulazione in un file CSV a ogni <span
+class="math inline">\(N_{log}\)</span> frame (con <span
+class="math inline">\(N_{log} = 3\)</span>, corrispondente a circa 20
+Hz). Le 20 colonne registrate sono riportate in Tabella <a
+href="#tab:csv_cols" data-reference-type="ref"
+data-reference="tab:csv_cols">4.1</a>.</p>
+<div id="tab:csv_cols">
+<table>
+<caption>Colonne del file CSV di log</caption>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>#</strong></th>
+<th style="text-align: left;"><strong>Colonna</strong></th>
+<th style="text-align: left;"><strong>Descrizione</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>time_s</code></td>
+<td style="text-align: left;">Tempo di simulazione (s)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>pos_x</code></td>
+<td style="text-align: left;">Posizione X del veicolo (m)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>pos_z</code></td>
+<td style="text-align: left;">Posizione Z del veicolo (m)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>velocity_ms</code></td>
+<td style="text-align: left;">Velocità longitudinale (m/s)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>front_steer_rad</code></td>
+<td style="text-align: left;">Sterzo anteriore (rad)</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>front_steer_deg</code></td>
+<td style="text-align: left;">Sterzo anteriore (°)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><code>rear_steer_rad</code></td>
+<td style="text-align: left;">Sterzo posteriore (rad)</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><code>rear_steer_deg</code></td>
+<td style="text-align: left;">Sterzo posteriore (°)</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><code>angle_error_rad</code></td>
+<td style="text-align: left;">Errore angolare PID sterzo (rad)</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><code>angle_error_deg</code></td>
+<td style="text-align: left;">Errore angolare PID sterzo (°)</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><code>pid_output</code></td>
+<td style="text-align: left;">Uscita del controllore PID sterzo
+(rad)</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><code>engine_force</code></td>
+<td style="text-align: left;">Forza motore applicata (N)</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><code>wp_index</code></td>
+<td style="text-align: left;">Indice waypoint corrente</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><code>wp_total</code></td>
+<td style="text-align: left;">Numero totale di waypoint</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;"><code>rabbit_x</code></td>
+<td style="text-align: left;">Posizione X del rabbit point (m)</td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;"><code>rabbit_z</code></td>
+<td style="text-align: left;">Posizione Z del rabbit point (m)</td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td style="text-align: left;"><code>cross_track_error_m</code></td>
+<td style="text-align: left;">Errore laterale dal path (m)</td>
+</tr>
+<tr>
+<td style="text-align: center;">18</td>
+<td style="text-align: left;"><code>target_speed_ms</code></td>
+<td style="text-align: left;">Velocità target calcolata (m/s)</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;"><code>velocity_error_ms</code></td>
+<td style="text-align: left;">Errore di velocità <span
+class="math inline">\(e_v\)</span> (m/s)</td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;"><code>speed_pid_output</code></td>
+<td style="text-align: left;">Uscita del PID di velocità (N)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="visualizzazione-con-pythonmatplotlib">Visualizzazione con
+Python/Matplotlib</h3>
+<p>I dati raccolti vengono elaborati e visualizzati tramite uno script
+Python che genera una figura composta da 8 grafici:</p>
+<ol>
+<li><p><strong>Traiettoria XZ</strong> colorata per velocità (mappa di
+calore);</p></li>
+<li><p><strong>Velocità reale vs target</strong> con area di errore
+evidenziata in arancione;</p></li>
+<li><p><strong>Sterzo anteriore e posteriore</strong> sovrapposti per il
+confronto;</p></li>
+<li><p><strong>Fase del 4WS</strong>: visualizzazione del prodotto <span
+class="math inline">\(\alpha_f \cdot \alpha_r\)</span> (positivo = in
+fase, negativo = controfase);</p></li>
+<li><p><strong>Errore angolare PID</strong> nel tempo;</p></li>
+<li><p><strong>Cross-Track Error (CTE)</strong>: deviazione laterale dal
+percorso;</p></li>
+<li><p><strong>PID velocità</strong>: forza motore e output PID su asse
+doppio;</p></li>
+<li><p><strong>Riepilogo statistico</strong>: durata, velocità
+media/massima, CTE medio/massimo, errore RMS angolare e di velocità,
+percentuale di tempo in controfase/in fase.</p></li>
+</ol>
+<h3 id="metriche-di-performance">Metriche di Performance</h3>
+<ul>
+<li><p><strong>Cross-Track Error (CTE)</strong>: <span
+class="math inline">\(CTE_k = \|\mathbf{p}_{car}^{(k)} -
+\mathbf{w}_{j^*}^{(k)}\|\)</span></p></li>
+<li><p><strong>Errore angolare RMS</strong>: <span
+class="math inline">\(e_{\theta,RMS} = \sqrt{\frac{1}{N}\sum_{k=1}^{N}
+e_{\theta,k}^2}\)</span></p></li>
+<li><p><strong>Errore di velocità RMS</strong>: <span
+class="math inline">\(e_{v,RMS} = \sqrt{\frac{1}{N}\sum_{k=1}^{N}
+e_{v,k}^2}\)</span></p></li>
+<li><p><strong>Tempo sul giro</strong>: metrica globale di
+ottimizzazione del sistema.</p></li>
+</ul>
+<h3 id="analisi-delle-performance">Analisi delle Performance</h3>
+<figure data-latex-placement="H">
+<img src="simulation_plots_2.png" />
+<figcaption>Dashboard di analisi generata dallo script Python:
+traiettoria, profilo di velocità, sterzo anteriore/posteriore, fase 4WS,
+errore angolare, Cross-Track Error, forza motore e riepilogo
+statistico.</figcaption>
+</figure>
+<h2 id="architettura-del-software">Architettura del Software</h2>
+<div id="tab:funzioni">
+<table>
+<caption>Funzioni principali dello script GDScript</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Funzione</strong></th>
+<th style="text-align: left;"><strong>Responsabilità</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>_ready()</code></td>
+<td style="text-align: left;">Inizializzazione ruote, path, log e marker
+visivi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_build_path()</code></td>
+<td style="text-align: left;">Estrazione e campionamento waypoint dalla
+curva</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_physics_process(delta)</code></td>
+<td style="text-align: left;">Loop principale: nearest point, rabbit,
+PID sterzo, 4WS, PID velocità, log</td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><code>calculate_rear_steering()</code></td>
+<td style="text-align: left;">Calcolo angolo sterzo posteriore con
+fattore di fase</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_applica_motore()</code></td>
+<td style="text-align: left;">Distribuzione forza motore alle 4
+ruote</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_applica_freno()</code></td>
+<td style="text-align: left;">Applicazione forza frenante alle 4
+ruote</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_nearest_idx_full()</code></td>
+<td style="text-align: left;">Ricerca globale del waypoint più vicino
+(solo all’avvio)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_init_log()</code></td>
+<td style="text-align: left;">Apertura file CSV e scrittura
+intestazione</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_close_log()</code></td>
+<td style="text-align: left;">Chiusura sicura del file CSV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_create_debug_markers()</code></td>
+<td style="text-align: left;">Creazione sfere visive per rabbit e
+nearest point</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="conclusioni">Conclusioni</h1>
+<p>Il progetto ha dimostrato come sia possibile realizzare un sistema di
+guida autonoma funzionale all’interno di un ambiente di simulazione
+fisica, integrando diverse tecniche di controllo automatico.</p>
+<p>L’algoritmo <strong>Pure Pursuit</strong> abbinato a un termine
+feedforward basato sul <strong>modello cinematico Ackermann</strong> ha
+fornito un angolo di sterzo nominale fisicamente coerente con la
+traiettoria richiesta; il <strong>controllore PID</strong> di feedback
+ha corretto gli errori residui dovuti a derive sistematiche e
+imprecisioni del modello. L’introduzione del sistema
+<strong>4WS</strong> ha migliorato sensibilmente la manovrabilità nelle
+curve strette (grazie alla controfase a bassa velocità) e la stabilità
+direzionale ad alta velocità (grazie alla fase).</p>
+<p>Il <strong>controllore PID di velocità</strong> ha consentito una
+gestione fluida e precisa delle transizioni accelerazione–decelerazione.
+L’abilitazione del freno motore tramite forza negativa ha prodotto una
+riduzione del tempo sul giro. L’evoluzione verso il <strong>velocity
+planning continuo</strong> ha sostituito la selezione binaria della
+velocità target con una mappatura proporzionale alla curvatura,
+migliorando la stabilità e il realismo del profilo di velocità a fronte
+di un incremento del tempo sul giro, accettato consapevolmente. La
+successiva ottimizzazione del parametro <code>brake_threshold</code> a
+<span class="math inline">\(2.0\;\text{m/s}\)</span> ha recuperato 2.1
+s, sfruttando al meglio la sinergia tra freno motore e freni meccanici.
+Infine, la calibrazione del passo reale del veicolo (<span
+class="math inline">\(L = 2.819\;\text{m}\)</span>) nel feedforward
+Ackermann ha prodotto un ulteriore guadagno di 0.6 s, confermando che la
+fedeltà del modello geometrico si traduce direttamente in prestazioni
+migliori.</p>
+<p>Il sistema di <strong>acquisizione dati</strong> ha reso possibile
+un’analisi delle prestazioni tramite grafici generati in Python,
+facilitando il processo di calibrazione dei parametri.</p>
+</body>
+</html>
