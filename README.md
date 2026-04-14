@@ -1,8 +1,14 @@
-# WheelWireWay
+<p align="center">
+  <img src="./assets/images/A4WS.png" alt="WheelWireWay — Ackermann 4WS Logo" width="140">
+</p>
 
-**Autonomous Vehicle with PID Control — Ackermann Four-Wheel Steering System (4WS)**
+<h1 align="center">WheelWireWay</h1>
 
-**[🚀 Launch Live Simulation](https://ackermann4ws.alessandroferrante.net/)**
+<p align="center">
+  <strong>Autonomous Vehicle with PID Control</strong><br>
+  <em>Ackermann Four-Wheel Steering System (4WS)</em><br><br>
+  <a href="https://ackermann4ws.alessandroferrante.net/"><strong>🚀 Launch Live Simulation</strong></a>
+</p>
 
 Four-Wheel Steering (4WS) vehicle simulation, trajectory tracking, and PID control system developed in **Godot 4** as the final project for the *Robotic Systems* university course.
 
@@ -15,4 +21,10 @@ This project models and controls a 3D autonomous vehicle equipped with **Four-Wh
 - **[3D Vehicle Modeling (Blender)](./mustang/)** — 1969 Mustang 3D mesh adaptation (`Mustang.blend`) and glTF binary export (`Mustang2.glb`).
 - **[Godot 4 Simulation](./godot/)** — Trajectory tracking, curvature-based velocity planning, 3D vehicle dynamics, four-wheel steering (4WS) kinematics, and cascading PID control loops.
 - **[Technical Report](./report/report.pdf)** ([HTML Version](./report/report.html)) — Mathematical modeling, trajectory tracking, curvature-based velocity planning, 4WS steering strategies, PID tuning, and telemetry analysis.
-- **Web Interface & Browser Simulation** — Interactive landing page and WebAssembly build *(planned)*.
+- **[Web Interface](./index.html)** ([Assets](./assets/)) — Responsive landing page, PWA manifest/service worker, and telemetry previews.
+
+## Simulation Preview & Telemetry
+
+| 3D Vehicle Model (Godot 4) | Control & Telemetry Plots |
+| :---: | :---: |
+| ![4WS Vehicle Simulation](./assets/images/mustang.png) | ![Simulation Telemetry Plots](./assets/images/simulation_plots.png) |

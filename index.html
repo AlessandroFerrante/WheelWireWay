@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ackermann 4WS</title>
+    <link rel="icon" href="./assets/images/A4WS.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/A4WS.ico">
+    <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://kit.fontawesome.com/a726a595d5.js" crossorigin="anonymous" async=""></script>
+    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js' crossorigin="anonymous" async=""></script>
+    <link rel="canonical" href="https://ackermann4ws.alessandroferrante.net/" />
+    <!-- Font: Poppins & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="manifest" href="./assets/manifest.json">
+    <meta name="theme-color" content="#080c14">
+</head>
+
+<body>
+    <!-- Sfondo Animato -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar glass">
+        <div class="nav-left">
+            <a href="https://alessandroferrante.net" style="text-decoration: none; margin: 6px 0 0 0;"><img
+                    src="./assets/images/Withe.svg" alt="AF Logo" class="nav-logo-img"></a>
+            <div class="nav-divider"></div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 5px;">
+                <!-- LOGO: Volante Ibrido (Fondo piatto + Raggi Fitti + Mozzo Trapezoidale + Razze Laterali) -->
+                <img src="./assets/images/A4WS.svg" alt="" style="width: 34px; margin-top: -8px;">
+                <span class="autolabs-text">AutoLabs</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <h1 class="nav-title text-main">Ackermann 4WS</h1>
+        </div>
+
+        <div class="nav-right">
+            <!-- Link Visibili solo su schermi larghi -->
+            <div class="nav-links">
+                <a href="#sim" class="nav-link" data-i18n="nav-sim">SIMULATION</a>
+                <a href="#architettura" class="nav-link" data-i18n="nav-arch">ARCHITECTURE</a>
+                <a href="#telemetria" class="nav-link" data-i18n="nav-tele">TELEMETRY</a>
+                <a href="./report/report.pdf" target="_blank" class="nav-link" style="color: var(--brand);"
+                    data-i18n="nav-docs">DOCS</a>
+            </div>
+            <!-- Tasto Toggle Lingua -->
+            <button id="langToggle" class="glass-button lang-toggle" onclick="toggleLanguage()">IT</button>
+
+            <!-- Icona Hamburger FontAwesome -->
+            <button id="menuBtn" class="menu-btn">
+                <i class="fa-solid fa-bars" style="font-size: 1.1rem; color: white;"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU DROPDOWN -->
+    <div id="mobileMenu" class="glass hidden-menu">
+        <a href="#sim" onclick="closeMenu()" class="mobile-link" data-i18n="nav-sim">SIMULATION</a>
+        <a href="#architettura" onclick="closeMenu()" class="mobile-link" data-i18n="nav-arch">ARCHITECTURE</a>
+        <a href="#telemetria" onclick="closeMenu()" class="mobile-link" data-i18n="nav-tele">TELEMETRY</a>
+        <a href="./report/report.pdf" target="_blank" onclick="closeMenu()" class="mobile-link"
+            style="color: var(--brand);" data-i18n="nav-docs">DOCS</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO / INFO PROGETTO -->
+        <section class="hero container-sm">
+            <h2 class="text-brand" data-i18n="hero-title">Vehicle Dynamics and Autonomous Driving</h2>
+            <p data-i18n="hero-p1">
+                Explore the dynamic behavior of a <strong>'69 Ford Mustang</strong> (1500 kg) managed entirely by an
+                autonomous driving system in a simulated environment. The chassis uses <strong
+                    style="color: white;">Ackermann</strong> geometry coupled with an innovative <strong
+                    style="color: white;">4-Wheel Steering (4WS)</strong> system.
+            </p>
+            <p class="small" data-i18n="hero-p2">
+                The control unit automatically adjusts the rear wheel steering between <strong>in-phase</strong> and
+                <strong>counter-phase</strong> based on speed conditions established by the <strong>Velocity
+                    Planning</strong> system, maximizing maneuverability and ensuring absolute stability at high speeds.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#architettura" class="glass-button btn-primary" data-i18n="btn-discover">
+                    <i class="fa-solid fa-microchip" style="font-size: 1rem;"></i> DISCOVER THE SYSTEM
+                </a>
+                <a href="./report/report.pdf" target="_blank" class="glass-button btn-primary btn-brand"
+                    data-i18n="btn-report">
+                    <i class="fa-solid fa-file-lines" style="font-size: 1rem;"></i> REPORT
+                </a>
+                <button class="glass-button btn-primary" onclick="clickKofiFloatingButton()" style="border-color: rgba(0, 123, 255, 0.4); background: rgba(0, 123, 255, 0.05);">
+                    <i class="fa-solid fa-coffee" style="font-size: 1rem; color: #007bff;"></i> 
+                    <span data-i18n="btn-kofi">SUPPORT ME</span>
+                </button>
+               
+            </div>
+        </section>
+
+        <!-- AREA SIMULAZIONE GODOT & CONTROLLI HUD (OVERLAY) -->
+        <section id="sim" class="sim-section container">
+            <div class="glass sim-panel" id="simPanelContainer">
+
+                <div class="simulation-container" id="simWrapper">
+
+                    <!-- Placeholder testuale -->
+                    <div class="sim-placeholder">
+                        <i class="fa-solid fa-gamepad"
+                            style="font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.5;"></i>
+                        <p data-i18n="sim-placeholder">THE SIMULATION WILL BE LOADED SOON</p>
+                    </div>
+
+                    <!-- Iframe del gioco -->
+                    <iframe id="godotFrame" src="" title="Godot Simulation"></iframe>
+
+                    <!-- CONTROLS OVERLAY -->
+                    <div class="controls-overlay">
+
+                        <!-- HUD TOP: Camere e Tasto Fullscreen -->
+                        <div class="overlay-top">
+                            <div class="overlay-group cam-group" style="min-width: fit-content;">
+                                <button class="overlay-btn btn-square" onmousedown="inviaTasto('Digit1')"
+                                    ontouchstart="inviaTasto('Digit1')">1</button>
+                                <button class="overlay-btn btn-square" onmousedown="inviaTasto('Digit2')"
+                                    ontouchstart="inviaTasto('Digit2')">2</button>
+                                <button class="overlay-btn btn-square" onmousedown="inviaTasto('Digit3')"
+                                    ontouchstart="inviaTasto('Digit3')">3</button>
+                                <button class="overlay-btn btn-square" onmousedown="inviaTasto('Digit4')"
+                                    ontouchstart="inviaTasto('Digit4')">4</button>
+                                <button class="overlay-btn btn-square" onmousedown="inviaTasto('Digit5')"
+                                    ontouchstart="inviaTasto('Digit5')">5</button>
+                                <button class="overlay-btn btn-square" onmousedown="inviaTasto('Digit6')"
+                                    ontouchstart="inviaTasto('Digit6')">6</button>
+                            </div>
+
+                            <div class="overlay-group" style="height: min-content;">
+                                <button onclick="toggleFullscreen()" class="overlay-btn btn-square" title="Fullscreen">
+                                    <i id="fsIcon" class="fa-solid fa-expand" style="font-size: 1.15rem;"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- HUD BOTTOM: WASD + Slider (Sx) e Azioni (Dx) -->
+                        <div class="overlay-bottom">
+
+                            <!-- Controlli di Sinistra (Slider separato + WASD) -->
+                            <div class="bottom-left-controls">
+
+                                <!-- SLIDER: Emulatore Rotella Mouse -->
+                                <div class="overlay-group speed-slider-container">
+                                    <i class="fa-solid fa-computer-mouse"
+                                        style="font-size: 0.85rem; color: var(--text-muted);"></i>
+                                    <div class="slider-wrapper">
+                                        <input type="range" min="0" max="100" value="50" class="speed-slider"
+                                            data-last="50" oninput="handleScroll(this)">
+                                    </div>
+                                </div>
+
+                                <!-- WASD Joystick -->
+                                <div class="overlay-group wasd-group">
+                                    <button class="overlay-btn btn-square" onmousedown="inviaTastoGiù('KeyW')"
+                                        onmouseup="inviaTastoSu('KeyW')" ontouchstart="inviaTastoGiù('KeyW')"
+                                        ontouchend="inviaTastoSu('KeyW')">W</button>
+                                    <div class="wasd-row">
+                                        <button class="overlay-btn btn-square" onmousedown="inviaTastoGiù('KeyA')"
+                                            onmouseup="inviaTastoSu('KeyA')" ontouchstart="inviaTastoGiù('KeyA')"
+                                            ontouchend="inviaTastoSu('KeyA')">A</button>
+                                        <button class="overlay-btn btn-square" onmousedown="inviaTastoGiù('KeyS')"
+                                            onmouseup="inviaTastoSu('KeyS')" ontouchstart="inviaTastoGiù('KeyS')"
+                                            ontouchend="inviaTastoSu('KeyS')">S</button>
+                                        <button class="overlay-btn btn-square" onmousedown="inviaTastoGiù('KeyD')"
+                                            onmouseup="inviaTastoSu('KeyD')" ontouchstart="inviaTastoGiù('KeyD')"
+                                            ontouchend="inviaTastoSu('KeyD')">D</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Azioni / Reset -->
+                            <div class="overlay-group actions-group">
+                                <button class="overlay-btn btn-rect text-danger" onclick="reloadSim()">
+                                    <i class="fa-solid fa-rotate-left" style="font-size: 1rem;"></i> R
+                                </button>
+                                <button class="overlay-btn btn-rect" onmousedown="inviaTastoGiù('KeyE')"
+                                    onmouseup="inviaTastoSu('KeyE')" ontouchstart="inviaTastoGiù('KeyE')"
+                                    ontouchend="inviaTastoSu('KeyE')">
+                                    <i class="fa-solid fa-arrow-up" style="font-size: 1rem;"></i> E
+                                </button>
+                                <button class="overlay-btn btn-rect" onmousedown="inviaTastoGiù('KeyQ')"
+                                    onmouseup="inviaTastoSu('KeyQ')" ontouchstart="inviaTastoGiù('KeyQ')"
+                                    ontouchend="inviaTastoSu('KeyQ')">
+                                    <i class="fa-solid fa-arrow-down" style="font-size: 1rem;"></i> Q
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE TECNICA: ARCHITETTURA E CONTROLLO PID -->
+        <section id="architettura" class="container">
+            <div class="tech-header">
+                <i class="fa-solid fa-microchip text-brand" style="font-size: 1.8rem;"></i>
+                <h2 data-i18n="tech-title">Control Architecture & Analysis</h2>
+            </div>
+
+            <!-- Griglia a due colonne -->
+            <div class="tech-grid">
+
+                <!-- Colonna Sinistra: Teoria -->
+                <div class="glass theory-card">
+                    <div class="theory-block">
+                        <h3 data-i18n="tech-1-title">1. Control Algorithms (PID)</h3>
+                        <p data-i18n="tech-1-desc">Mustang's movement and steering are managed by applying forces
+                            calculated by full PID controllers, structured to dynamically handle position and speed:</p>
+                        <ul>
+                            <li data-i18n="tech-1-p"><strong>Proportional (P):</strong> Ensures a fast reaction
+                                proportional to the detected error.</li>
+                            <li data-i18n="tech-1-i"><strong>Integral (I):</strong> Eliminates steady-state error,
+                                counteracting constant resistances like ground friction.</li>
+                            <li data-i18n="tech-1-d"><strong>Derivative (D):</strong> Dampens oscillations induced by
+                                vehicle inertia, optimizing stability.</li>
+                        </ul>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3 data-i18n="tech-2-title">2. Saturation & Anti-Windup</h3>
+                        <p data-i18n="tech-2-desc">Since Godot physics and real motors have force limits, the system
+                            implements <strong>Saturation</strong>. To prevent instability due to error accumulation, we
+                            integrated an <strong>Anti-Windup</strong> logic: when the system enters saturation, the
+                            integrator action is suspended to avoid excessive overshoots when returning to the target.
+                        </p>
+                    </div>
+
+                    <div class="theory-block">
+                        <h3 data-i18n="tech-3-title">3. Workflow</h3>
+                        <ol>
+                            <li data-i18n="tech-3-1"><strong>Sensing:</strong> Reading current telemetry data from
+                                Godot's internal sensors.</li>
+                            <li data-i18n="tech-3-2"><strong>Processing:</strong> Error calculation (Desired Target -
+                                Actual measured value).</li>
+                            <li data-i18n="tech-3-3"><strong>Control:</strong> Generation of the correction signal
+                                (Force/Torque) from the PID regulator.</li>
+                            <li data-i18n="tech-3-4"><strong>Action:</strong> Application of force within the physics
+                                engine to correct the trajectory.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Colonna Destra: Codice & Diagrammi Impilati -->
+                <div class="visual-col">
+
+                    <!-- Snippet di Codice PID -->
+                    <div class="glass code-panel">
+                        <div class="code-header">
+                            <i class="fa-solid fa-file-code" style="font-size: 1rem; color: var(--text-muted);"></i>
+                            <span data-i18n="code-title">controllers.py (PID_Controller Extract)</span>
+                        </div>
+                        <div class="code-body">
+                            <pre><code><span class="t-kw">class</span> <span class="t-prop">PID_Controller</span>:
+    <span class="t-kw">def</span> <span class="t-fn">compute</span>(self, setpoint, measured, dt):
+        error <span class="t-op">=</span> setpoint <span class="t-op">-</span> measured
+        <span class="t-prop">self</span>.integral <span class="t-op">+=</span> error <span class="t-op">*</span> dt
+        derivative <span class="t-op">=</span> (error <span class="t-op">-</span> <span class="t-prop">self</span>.prev_error) <span class="t-op">/</span> dt
+        
+        <span class="t-com"># Calcolo output PID</span>
+        out <span class="t-op">=</span> (<span class="t-prop">self</span>.kp <span class="t-op">*</span> error) <span class="t-op">+</span> (<span class="t-prop">self</span>.ki <span class="t-op">*</span> <span class="t-prop">self</span>.integral) <span class="t-op">+</span> (<span class="t-prop">self</span>.kd <span class="t-op">*</span> derivative)
+        
+        <span class="t-com"># Logica Anti-windup e Saturazione</span>
+        <span class="t-kw">if</span> <span class="t-fn">abs</span>(out) <span class="t-op">></span> <span class="t-prop">self</span>.max_out:
+            out <span class="t-op">=</span> math.copysign(<span class="t-prop">self</span>.max_out, out)
+            <span class="t-prop">self</span>.integral <span class="t-op">-=</span> error <span class="t-op">*</span> dt  <span class="t-com"># Sospende l'integrale</span>
+            
+        <span class="t-prop">self</span>.prev_error <span class="t-op">=</span> error
+        <span class="t-kw">return</span> out</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Schema Base: Control Loop Icons -->
+                    <div class="glass diagram-panel" style="padding: 1.5rem;">
+                        <h4 class="diagram-title">Concept: Feedback Loop</h4>
+                        <div class="concept-row">
+                            <div class="concept-box">
+                                <div class="box-icon"><i class="fa-solid fa-crosshairs"
+                                        style="font-size: 1rem; color: white;"></i></div>
+                                <span class="box-label">Target</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-brand" style="font-size: 0.85rem;"></i>
+                            <div class="concept-box">
+                                <div class="box-icon brand"><i class="fa-solid fa-plus-minus"
+                                        style="font-size: 1rem;"></i></div>
+                                <span class="box-label">Error</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-brand" style="font-size: 0.85rem;"></i>
+                            <div class="concept-box">
+                                <div class="box-icon pid">PID</div>
+                                <span class="box-label">Control</span>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-brand" style="font-size: 0.85rem;"></i>
+                            <div class="concept-box">
+                                <div class="box-icon"><i class="fa-solid fa-cube"
+                                        style="font-size: 1.1rem; color: white;"></i></div>
+                                <span class="box-label">Godot</span>
+                            </div>
+                        </div>
+                        <div class="feedback-line">
+                            <i class="fa-solid fa-arrow-left text-brand"
+                                style="font-size: 0.6rem; position: absolute; left: -0.25rem;"></i>
+                            <div class="feedback-up left"></div>
+                            <div class="feedback-up right"></div>
+                            <div class="sensor-tag"><i class="fa-solid fa-satellite-dish"
+                                    style="font-size: 0.75rem;"></i> Sensors</div>
+                        </div>
+                    </div>
+
+                    <!-- Schema Base: Struttura Interna PID -->
+                    <div class="glass diagram-panel" style="padding: 1rem;">
+                        <h4 class="diagram-title" data-i18n="diag-2-title">PID Internal Structure</h4>
+                        <div class="pid-internal">
+                            <span>e(t)</span>
+                            <i class="fa-solid fa-arrow-right text-brand" style="font-size: 0.85rem;"></i>
+                            <div class="pid-blocks">
+                                <div class="pid-block">K<sub>p</sub></div>
+                                <div class="pid-block">K<sub>i</sub> &int; dt</div>
+                                <div class="pid-block">K<sub>d</sub> d/dt</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right text-brand" style="font-size: 0.85rem;"></i>
+                            <div class="sum-node">&Sigma;</div>
+                            <i class="fa-solid fa-arrow-right text-brand" style="font-size: 0.85rem;"></i>
+                            <span>u(t)</span>
+                        </div>
+                    </div>
+
+                    <!-- Diagramma a Blocchi PID Completo (SVG) -->
+                    <div class="glass diagram-panel">
+                        <h4 class="diagram-title" style="display: flex; align-items: center; gap: 0.375rem;"><i
+                                class="fa-solid fa-code-branch text-brand" style="font-size: 0.875rem;"></i> System
+                            Block Diagram</h4>
+                        <div class="svg-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" class="svg-diagram">
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+                                        markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+                                    </marker>
+                                </defs>
+
+                                <rect x="220" y="25" width="140" height="220" fill="rgba(0,123,255,0.02)"
+                                    stroke="#007bff" stroke-width="1.5" stroke-dasharray="6,4" rx="8" />
+                                <text x="290" y="15" text-anchor="middle" fill="#94a3b8" font-size="12"
+                                    font-weight="bold" letter-spacing="1" data-i18n="svg-algo">Control Algorithm
+                                    (PID)</text>
+
+                                <path d="M 40 135 L 100 135" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 135 135 L 180 135" stroke="#94a3b8" stroke-width="2" fill="none" />
+                                <path d="M 435 135 L 475 135" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 560 135 L 635 135" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+
+                                <path d="M 760 115 L 850 115" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 760 155 L 850 155" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+
+                                <path d="M 180 135 L 180 65 L 235 65" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 180 135 L 235 135" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 180 135 L 180 205 L 235 205" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 340 65 L 420 65 L 420 115" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 340 135 L 400 135" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 340 205 L 420 205 L 420 155" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+
+                                <path d="M 800 115 L 800 280 L 575 280" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+                                <path d="M 445 280 L 120 280 L 120 155" stroke="#94a3b8" stroke-width="2" fill="none"
+                                    marker-end="url(#arrow)" />
+
+                                <circle cx="120" cy="135" r="15" fill="#080c14" stroke="#007bff" stroke-width="2" />
+                                <text x="105" y="125" fill="#94a3b8" font-size="16" font-weight="bold">+</text>
+                                <text x="130" y="155" fill="#94a3b8" font-size="16" font-weight="bold">-</text>
+
+                                <circle cx="420" cy="135" r="15" fill="#080c14" stroke="#007bff" stroke-width="2" />
+                                <text x="403" y="125" fill="#94a3b8" font-size="14" font-weight="bold">+</text>
+                                <text x="403" y="145" fill="#94a3b8" font-size="14" font-weight="bold">+</text>
+                                <text x="428" y="155" fill="#94a3b8" font-size="14" font-weight="bold">+</text>
+
+                                <rect x="240" y="40" width="100" height="50" fill="rgba(0,123,255,0.15)"
+                                    stroke="#007bff" stroke-width="2" rx="4" />
+                                <text x="290" y="65" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc"
+                                    font-size="22" font-style="italic" font-weight="600">K<tspan dy="6" font-size="14">P
+                                    </tspan></text>
+
+                                <rect x="240" y="110" width="100" height="50" fill="rgba(0,123,255,0.15)"
+                                    stroke="#007bff" stroke-width="2" rx="4" />
+                                <text x="290" y="135" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc"
+                                    font-size="22" font-style="italic" font-weight="600">K<tspan dy="6" font-size="14">I
+                                    </tspan>
+                                    <tspan dy="-6"> &int;</tspan>
+                                </text>
+
+                                <rect x="240" y="180" width="100" height="50" fill="rgba(0,123,255,0.15)"
+                                    stroke="#007bff" stroke-width="2" rx="4" />
+                                <text x="290" y="205" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc"
+                                    font-size="22" font-style="italic" font-weight="600">K<tspan dy="6" font-size="14">D
+                                    </tspan>
+                                    <tspan dy="-6"> d/dt</tspan>
+                                </text>
+
+                                <rect x="480" y="110" width="80" height="50" fill="rgba(234,179,8,0.15)"
+                                    stroke="#eab308" stroke-width="2" rx="4" />
+                                <path d="M 495 135 L 545 135" stroke="#94a3b8" stroke-width="1.5" />
+                                <path d="M 520 115 L 520 155" stroke="#94a3b8" stroke-width="1.5" />
+                                <path d="M 495 145 L 510 145 L 530 125 L 545 125" stroke="#ef4444" stroke-width="2.5"
+                                    fill="none" />
+
+                                <rect x="640" y="90" width="120" height="90" fill="rgba(255,255,255,0.05)"
+                                    stroke="#475569" stroke-width="2" rx="4" />
+                                <text x="700" y="130" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc"
+                                    font-size="16" font-weight="600" data-i18n="svg-sys">Physical<tspan x="700" dy="20">
+                                        System</tspan></text>
+
+                                <rect x="445" y="260" width="130" height="40" fill="rgba(255,255,255,0.05)"
+                                    stroke="#475569" stroke-width="2" rx="4" />
+                                <text x="510" y="280" text-anchor="middle" dominant-baseline="middle" fill="#f8fafc"
+                                    font-size="14" font-weight="600" data-i18n="svg-sens">Speed Sensor</text>
+
+                                <text x="40" y="125" fill="#f8fafc" font-size="20" font-style="italic">v&#772;</text>
+                                <text x="180" y="125" fill="#94a3b8" font-size="15" font-style="italic">error = v&#772;
+                                    - v</text>
+                                <text x="595" y="125" fill="#f8fafc" font-size="18" font-style="italic">F</text>
+                                <text x="860" y="120" fill="#f8fafc" font-size="18" font-style="italic">v</text>
+                                <text x="860" y="160" fill="#f8fafc" font-size="18" font-style="italic">p</text>
+                                <text x="660" y="270" fill="#f8fafc" font-size="18" font-style="italic">v</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Griglia Grafici (Plot Data) -->
+            <div id="telemetria" class="glass plot-section">
+                <div class="plot-header">
+                    <i class="fa-solid fa-chart-line text-brand" style="font-size: 1.25rem;"></i>
+                    <h3 data-i18n="plot-title">Telemetry Data Visualization</h3>
+                </div>
+
+                <div class="plot-container">
+                    <div class="plot-placeholder">
+                        <img src="./assets/images/simulation_plots.png" class="plot-img" alt="Grafici Telemetria"
+                            onerror="this.style.display='none'">
+                    </div>
+                    <div class="plot-caption">
+                        <p data-i18n="plot-caption">Comprehensive Analysis: Position Error, Velocity Planning, and 4WS
+                            Steering (In-Phase/Counter-Phase)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="footer-main">&copy; 2026 Made by <a href="https://alessandroferrante.net"
+                style="text-decoration:underline;">Alessandro Ferrante</a>.</p>
+        <p class="footer-sub">Autonomous Simulation powered by Godot Engine 4 & Python</p>
+    </footer>
+    <script src="./assets/js/main.js"></script>
+    <script>
+        // Registrazione del Service Worker per la PWA
+        if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./assets/sw.js')
+                .then(registration => {
+                    console.log('ServiceWorker registrato con successo:', registration.scope);
+                })
+                .catch(error => {
+                    console.log('Registrazione ServiceWorker fallita:', error);
+                });
+        });
+        }
+    </script>
+    <script>
+        function initKofi() {
+            if (typeof kofiWidgetOverlay !== 'undefined') {
+                kofiWidgetOverlay.draw('alessandroferrante', {
+                    'type': 'floating-chat',
+                    'floating-chat.donateButton.text': 'Support me',
+                    'floating-chat.donateButton.background-color': '#007bff',
+                    'floating-chat.donateButton.text-color': '#fff'
+                });
+            } else {
+                // Se non è ancora pronto, riprova tra 100ms
+                setTimeout(initKofi, 100);
+            }
+        }
+
+        // Fai partire l'inizializzazione al caricamento della finestra
+        window.addEventListener('load', initKofi);
+    </script>
+   <script>
+        function clickKofiFloatingButton(attempt = 0) {
+            try {
+                // Limite tentativi
+                if (attempt > 6) {
+                    console.warn('clickKofiFloatingButton: widget non trovato dopo più tentativi');
+                    return false;
+                }
+
+                function findButtonInDoc(doc) {
+                    if (!doc) return null;
+                    return doc.querySelector('.floatingchat-donate-button, .kofi-donate-button, [data-kofi-donate], button[title="Donate"]');
+                }
+
+                const iframes = Array.from(document.querySelectorAll('iframe'));
+                for (const f of iframes) {
+                    try {
+                        const doc = f.contentDocument || (f.contentWindow && f.contentWindow.document);
+                        const btn = findButtonInDoc(doc);
+                        if (btn) { btn.click(); console.log('Ko-fi: click dentro iframe'); return true; }
+                    } catch (e) { /* possibile cross-origin, continua */ }
+                }
+
+                setTimeout(() => clickKofiFloatingButton(attempt + 1), 500);
+                return false;
+            } catch (err) {
+                console.error('clickKofiFloatingButton error:', err);
+                return false;
+            }
+        }
+        
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const footer = document.querySelector("footer");
+            const baseBottom = 16;
+            const extraOffset = 20;
+
+            function findAllKofiWidgets() {
+                const widgets = [];
+                // Desktop wrapper
+                const wrapDesktop = document.querySelector('.floatingchat-container-wrap');
+                if (wrapDesktop) widgets.push(wrapDesktop);
+                
+                // Mobile wrapper
+                const wrapMobile = document.querySelector('.floatingchat-container-wrap-mobi');
+                if (wrapMobile) widgets.push(wrapMobile);
+                
+                // Fallback: search by iframe
+                const iframes = document.querySelectorAll('iframe[id*="kofi-wo-container"]');
+                iframes.forEach(iframe => widgets.push(iframe));
+                
+                return widgets;
+            }
+
+            function updateKofiPosition(shouldRaise) {
+                if (!footer) return false;
+
+                const widgets = findAllKofiWidgets();
+                if (widgets.length === 0) return false;
+
+                const footerHeight = footer.offsetHeight;
+                const targetBottom = shouldRaise ? `${footerHeight + extraOffset}px` : `${baseBottom}px`;
+
+                widgets.forEach((widget) => {
+                    if (!widget) return;
+                    widget.style.bottom = targetBottom;
+                    widget.style.transition = 'bottom 0.2s ease-out';
+                    
+                    // Also update parent if it exists
+                    if (widget.parentElement) {
+                        widget.parentElement.style.bottom = targetBottom;
+                        widget.parentElement.style.transition = 'bottom 0.2s ease-out';
+                    }
+                });
+
+                return true;
+            }
+
+            if (!footer) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    updateKofiPosition(entry.isIntersecting);
+                });
+            }, {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            });
+
+            observer.observe(footer);
+
+            updateKofiPosition(footer.getBoundingClientRect().top < window.innerHeight);
+
+            let retries = 0;
+            const intervalId = window.setInterval(() => {
+                if (updateKofiPosition(footer.getBoundingClientRect().top < window.innerHeight) || retries > 20) {
+                    window.clearInterval(intervalId);
+                }
+                retries += 1;
+            }, 250);
+
+            window.addEventListener('resize', () => {
+                updateKofiPosition(footer.getBoundingClientRect().top < window.innerHeight);
+            });
+        });
+    </script>
+</body>
+
+</html>
